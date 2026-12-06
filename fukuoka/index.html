@@ -64,6 +64,7 @@ h2{font-size:clamp(30px,4vw,40px)}
 .contact b{display:block}
 .contact span{color:var(--ink2);font-size:16px}
 .contact a{margin-left:auto;font-family:"Noto Serif TC",serif;font-weight:900;font-size:24px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--red)}
+.hotel .hnote{margin:0 0 4px;font-size:17px;color:var(--ink2)}
 .hotel .when{display:inline-block;background:var(--gold-l);color:var(--gold);font-weight:700;border-radius:10px;padding:2px 12px;font-size:18px}
 .hotel h3{font-size:26px;margin:10px 0 10px}
 .hotel ul{margin:0;padding-left:1.1em}
@@ -90,6 +91,9 @@ h2{font-size:clamp(30px,4vw,40px)}
 .sched{list-style:none;margin:0;padding:0}
 .sched li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:2px dashed var(--line)}
 .sched li:last-child{border-bottom:0}
+.sched .opts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.sched .opts li{display:block;grid-template-columns:none;border:0;padding:8px 12px;background:var(--bg);border-radius:12px;font-size:17px;color:var(--ink2);line-height:1.6}
+.sched .opts b{display:block;color:var(--green);font-size:17px}
 .sched .tm{font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.3}
 .sched .what{font-weight:700;font-size:20px}
 .sched .note{display:block;font-size:17px;color:var(--ink2);margin-top:2px}
@@ -226,7 +230,7 @@ footer p{margin:0 0 8px}
 .pastnote{display:inline-block;font-family:"Noto Sans TC",sans-serif;font-size:15px;font-weight:700;color:var(--ink2);background:#e7ece9;border-radius:999px;padding:0 10px;margin-left:8px;vertical-align:3px}
 @media(max-width:900px){.grpbar{display:block}.cols{grid-template-columns:minmax(0,1fr)}.cols[data-grp=A] .colB,.cols[data-grp=B] .colA{display:none}}
 @media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.day-body{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:720px){.hero-top{grid-template-columns:minmax(0,1fr)}.grid2,.lists{grid-template-columns:minmax(0,1fr)}.nav a{font-size:17px;padding:6px 12px}}
+@media(max-width:720px){.hero-top{grid-template-columns:minmax(0,1fr)}.grid2,.lists{grid-template-columns:minmax(0,1fr)}.nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:2px;padding:4px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav::-webkit-scrollbar{display:none}.nav a{flex:none;font-size:17px;padding:6px 12px;min-height:44px}html{scroll-padding-top:64px}.hero{padding-top:24px}.pano{height:112px;margin-top:8px}.vig{height:92px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.puff{animation:none!important}}
 @media(prefers-reduced-motion:no-preference){.puff{animation:drift 9s ease-in-out infinite alternate}@keyframes drift{from{transform:translateX(0)}to{transform:translateX(18px)}}}
 </style>
@@ -339,14 +343,16 @@ footer p{margin:0 0 8px}
 
 <section class="band" id="hotels">
   <div class="wrap">
-    <div class="sec-head"><h2>住宿</h2><p>共 5 晚，每次都是 2 間房。最下面有飯店附近的超市。</p></div>
-    <div class="grid3">
-      <article class="card hotel" data-nights="2026-12-15">
-        <span class="when">12/15（二）住 1 晚</span>
+    <div class="sec-head"><h2>住宿</h2><p>共 5 晚、兩家飯店，每次都是 2 間房。最下面有飯店附近的超市。</p></div>
+    <div class="grid2">
+      <article class="card hotel" data-nights="2026-12-15,2026-12-17,2026-12-18,2026-12-19">
+        <span class="when">12/15（二）1 晚</span> <span class="when">12/17（四）起 3 晚・主樓</span>
         <h3>Dream Inn Hakata</h3>
+        <p class="hnote">兩段都住這一家。12/16 去由布院那一晚不住這裡，大行李寄放在櫃台。</p>
         <details open><summary>住宿資訊（地址、怎麼去）</summary>
-        <ul><li>房間有廚房、洗衣烘衣機</li><li>下午 3 點後入住，早上 10 點前退房</li><li>12/16–17 大行李寄放在這裡</li></ul>
+        <ul><li>房間有小廚房、洗衣烘衣機，阿嬤可以自己煮素湯</li><li>12/17 起住主樓：2 間、各 3 張雙人床，同一層樓</li><li>下午 3 點後入住，早上 10 點前退房</li></ul>
         <div class="go"><b>怎麼去</b>：博多站筑紫口走路約 11 分。最近的地鐵是博多站（機場線），最近的巴士站是「駅南二丁目」。</div>
+        <div class="go"><b>去機場</b>：走到博多站筑紫口，坐直達巴士到國際線約 20–25 分。</div>
         <div class="addr">福岡市博多區博多駅南 2-11-25</div>
         </details>
       </article>
@@ -357,15 +363,6 @@ footer p{margin:0 0 8px}
         <ul><li>全館 13 棟獨棟小屋，8 個包租溫泉免費</li><li>晚餐懷石（18:00 或 18:30）、早餐；阿嬤蛋奶素已告知，等旅館書面確認</li><li>入住 15:00–18:00、退房 11:00；接送免費，要先約</li></ul>
         <div class="go"><b>怎麼去</b>：由布院站坐計程車約 7 分，走路太遠。D2 請旅館 17:00 來接；過夜包用由布院站的ゆふいんチッキ寄到旅館。</div>
         <div class="addr">由布市湯布院町川北 918-18</div>
-        </details>
-      </article>
-      <article class="card hotel" data-nights="2026-12-17,2026-12-18,2026-12-19">
-        <span class="when">12/17（四）起住 3 晚</span>
-        <h3>Dream Inn Hakata 主樓</h3>
-        <details open><summary>住宿資訊（地址、怎麼去）</summary>
-        <ul><li>2 間、各 3 張雙人床，同一層樓</li><li>有小廚房，阿嬤可以自己煮素湯</li><li>下午 3 點後入住，早上 10 點前退房</li></ul>
-        <div class="go"><b>去機場</b>：走到博多站筑紫口，坐直達巴士到國際線約 20–25 分。</div>
-        <div class="addr">和 12/15 同一個地址</div>
         </details>
       </article>
     </div>
@@ -661,7 +658,7 @@ const todayIdx = TRIP.indexOf(jpDate());
 const TRIP_START = new Date('2026-12-15T08:00:00+08:00').getTime();
 const IN_TRIP = Date.now() >= TRIP_START;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SHORT = ['抵達福岡、早點休息', '巴士去由布院', '晨霧、寺社、回博多', '熊本和服／博多午休', '太宰府一日遊', '回台北'];
+const SHORT = ['抵達福岡', '巴士去由布院', '晨霧、回博多', '熊本／博多午休', '太宰府一日遊', '回台北'];
 
 /* countdown */
 const target = new Date('2026-12-15T14:45:00+08:00').getTime();
@@ -707,15 +704,25 @@ cdTimer = setInterval(tick, 1000);
 const fmt = (n) => n >= 60 ? Math.floor(n / 60) + ' 小時' + (n % 60 ? ' ' + (n % 60) + ' 分' : '') : n + ' 分';
 const durTxt = (it) => it.dt || (it.d ? '約 ' + fmt(it.d) : '');
 const picker = document.getElementById('picker'), dayEl = document.getElementById('day');
-picker.innerHTML = DAYS.map((d, i) => '<button type="button" class="pick' + (i === todayIdx ? ' is-today' : '') + '" data-i="' + i + '" aria-pressed="false"><b>' + (i === todayIdx ? '⭐ 今天' : esc(d.no)) + '</b>' + esc(d.date) + '<span>' + esc(SHORT[i]) + '</span></button>').join('');
+picker.innerHTML = DAYS.map((d, i) => '<button type="button" class="pick' + (i === todayIdx ? ' is-today' : '') + '" data-i="' + i + '" aria-pressed="false"><b>' + (i === todayIdx ? '⭐ 今天</b><span>' + esc(d.date) + '</span><span>' : esc(d.no) + '</b>' + esc(d.date) + '<span>') + esc(SHORT[i]) + '</span></button>').join('');
 const GROUND = [[[128,0,'#cfe4d6']], [[106,0,'#a9d1b6'],[132,12,'#9aa39e']], [[128,0,'#bfe0ea']], [[120,0,'#cfe4d6']], [[92,12,'#cfe4d6'],[104,0,'#bfe0ea']], [[146,0,'#cfe4d6']]];
 let cur = 0;
 const rowHTML = (it) => {
   const who = it.w ? '<span class="who' + (it.w === 'B 組' ? ' b' : '') + '">' + esc(it.w) + '</span>' : '';
-  if (!it.t) return '<li class="mv"><span class="mode">' + esc(it.m) + '</span><span>' + who + '<span class="dur">' + esc(durTxt(it)) + '</span>　' + esc(it.x) + (it.n ? '<span class="note">' + esc(it.n) + '</span>' : '') + '</span></li>';
+  if (!it.t) return '<li class="mv"><span class="mode">' + esc(it.m) + '</span><span>' + who + '<span class="dur">' + esc(durTxt(it)) + '</span>　' + esc(it.x) + noteHTML(it.n) + '</span></li>';
   const flag = it.f === 'todo' ? '<span class="flag">還沒訂</span>' : (it.f === 'ok' ? '<span class="flag ok">已訂</span>' : '');
   const ride = it.m ? '<br><span class="ride">' + esc(it.m) + (durTxt(it) ? ' ' + esc(durTxt(it)) : '') + '</span>' : '';
-  return '<li><span class="tm">' + esc(it.t) + '</span><span><span class="what">' + who + esc(it.x) + flag + '</span>' + ride + (it.n ? '<span class="note">' + esc(it.n) + '</span>' : '') + '</span></li>';
+  return '<li><span class="tm">' + esc(it.t) + '</span><span><span class="what">' + who + esc(it.x) + flag + '</span>' + ride + noteHTML(it.n) + '</span></li>';
+};
+const noteHTML = (n) => {
+  if (!n) return '';
+  if (n.indexOf('【') < 0) return '<span class="note">' + esc(n) + '</span>';
+  const parts = n.split(/(?=【)/);
+  const intro = parts[0].indexOf('【') === 0 ? '' : parts.shift().trim();
+  return (intro ? '<span class="note">' + esc(intro) + '</span>' : '') + '<ul class="opts">' + parts.map((p) => {
+    const m = p.match(/^【([^】]+)】([\s\S]*)$/);
+    return '<li>' + (m ? '<b>' + esc(m[1]) + '</b>' + esc(m[2].trim()) : esc(p.trim())) + '</li>';
+  }).join('') + '</ul>';
 };
 const rideSum = (items) => items.filter((it) => it.d && it.m !== '飛機' && it.m !== '船').reduce((a, it) => a + it.d, 0);
 const fcLine = (src, f) => f ? '<li><b>' + src + '</b>' + esc(f[0]) + '　' + f[2] + '°～' + f[1] + '°　降雨 ' + f[3] + '%</li>' : '<li><b>' + src + '</b>預報還沒到這天</li>';
@@ -739,13 +746,13 @@ const TAGT = {'素食':'素食可吃', '有素':'有素食餐點', '要問':'阿
 const eatBox = (list) => !list || !list.length ? '' : '<div class="box eat"><h4>推薦餐廳</h4><p class="eatnote">小孩堅果過敏：點餐前先給店家看過敏小卡。日式麵類的湯和沾醬多半有柴魚，阿嬤要先問。</p><ul class="eatlist">' +
   list.map((e) => {
     const tag = e[3] ? '<span class="etag ' + TAGC[e[3]] + '">' + esc(TAGT[e[3]]) + '</span>' : '';
-    const name = e[2] ? '<a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(e[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(e[0]) + ' ↗</a>' : '<b>' + esc(e[0]) + '</b>';
+    const name = e[2] ? '<a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(e[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(e[0]) + '&nbsp;↗</a>' : '<b>' + esc(e[0]) + '</b>';
     return '<li>' + name + tag + '<span>' + esc(e[1]) + '</span></li>';
   }).join('') + '</ul></div>';
 const shopBox = (list) => !list || !list.length ? '' : '<div class="box eat"><h4>逛街清單</h4><p class="eatnote">參道上的店大多 9:00–10:00 開、17:00–18:00 關；營業時間出發前再確認。</p><ul class="eatlist">' +
   list.map((e) => {
     const tag = e[3] ? '<span class="etag ' + TAGC[e[3]] + '">' + esc(TAGT[e[3]]) + '</span>' : '';
-    const name = e[2] ? '<a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(e[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(e[0]) + ' ↗</a>' : '<b>' + esc(e[0]) + '</b>';
+    const name = e[2] ? '<a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(e[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(e[0]) + '&nbsp;↗</a>' : '<b>' + esc(e[0]) + '</b>';
     return '<li>' + name + tag + '<span>' + esc(e[1]) + '</span></li>';
   }).join('') + '</ul></div>';
 const SPLIT_KEY = 'fukuoka-2026-d4';
@@ -1023,7 +1030,7 @@ const MARTS = [
   ['北野エース（博多阪急 B1F）','百貨地下的高級超市，調味料和小份量食材','北野エース 博多阪急'],
   ['便利商店','飯店到博多站一路上都有，24 小時；牛奶、雞蛋、飯糰、水果','ローソン 博多駅前']
 ];
-document.getElementById('marts').innerHTML = MARTS.map((m) => '<li><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(m[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(m[0]) + ' ↗</a><span>' + esc(m[1]) + '</span></li>').join('');
+document.getElementById('marts').innerHTML = MARTS.map((m) => '<li><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(m[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(m[0]) + '&nbsp;↗</a><span>' + esc(m[1]) + '</span></li>').join('');
 const CATS = [['sight','景點'],['food','餐廳'],['hotel','飯店'],['bus','巴士站'],['station','車站']];
 const PL_KEY = 'fukuoka-2026-places';
 let plCat = 'sight', plOnly = false;
@@ -1031,7 +1038,7 @@ try { const sv = JSON.parse(localStorage.getItem(PL_KEY) || '{}'); if (sv.c) plC
 const plBox = document.getElementById('places');
 const mapsUrl = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const VEGT = {'素食':['veg','阿嬤可吃'], '有素':['veg2','有素食餐點'], '要問':['ask','阿嬤要先問'], '甜點':['sweet','甜點'], '不適合':['no','阿嬤不適合']};
-const lk = (pair, cls) => '<a class="' + cls + '" href="' + esc(pair[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(pair[0]) + ' ↗</a>';
+const lk = (pair, cls) => '<a class="' + cls + '" href="' + esc(pair[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(pair[0]) + '&nbsp;↗</a>';
 const renderPlaces = () => {
   const counts = {}; PL.forEach((x) => { counts[x.c] = (counts[x.c] || 0) + 1; });
   let list = PL.filter((x) => x.c === plCat);
@@ -1142,7 +1149,7 @@ renderLists();
     document.querySelectorAll('.hotel[data-nights]').forEach((h) => {
       const ns = h.dataset.nights.split(','), isT = ns.indexOf(today) >= 0, det = h.querySelector('details');
       if (det) det.open = isT;
-      if (isT) { tonight = h; h.querySelector('.when').insertAdjacentHTML('afterend', '<span class="tonight">今晚住這裡</span>'); }
+      if (isT) { tonight = h; const ws = h.querySelectorAll('.when'); ws[ws.length - 1].insertAdjacentHTML('afterend', '<span class="tonight">今晚住這裡</span>'); }
       else if (ns[ns.length - 1] < today) h.classList.add('past');
     });
     if (tonight) tonight.parentNode.insertBefore(tonight, tonight.parentNode.firstElementChild);
