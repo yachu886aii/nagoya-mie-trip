@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7faf7">
+<title>福岡家族旅行手帖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, calm, large-print travel booklet that grandparents can read without glasses-squinting
+   IDEA a printed 旅のしおり (trip handbook) with JR Kyushu green, gold and little hand-drawn vignettes
+   PICTURE a light panorama of the trip: Mt Yufu, the green Yufuin no Mori train, Kumamoto Castle, a torii, a Yanagawa boat; each day has its own vignette
+   COLOUR pale-green paper ground, white cards, dark ink, forest green, deep gold, vermilion only for "not booked yet"
+   TYPE Noto Serif TC 900 for titles and times, Noto Sans TC 19px body, nothing under 15px
+   LAYOUT sticky big-button nav; title and countdown over the panorama; one day shown at a time with big buttons; one column on phones */
+:root{color-scheme:light;--bg:#f5f9f5;--paper:#ffffff;--ink:#17201c;--ink2:#38463f;--green:#1f5c43;--green2:#2b7556;--green-l:#e2f0e7;--gold:#8a5e0f;--gold-l:#f7ecd3;--red:#b3301a;--red-l:#fce6e0;--sky:#e3f1f7;--line:#c6d6cc;--sea:#d3e9f1;--land:#ffffff;--coast:#8fae9f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--green)}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.15;margin:0;text-wrap:balance;color:var(--ink)}
+h2{font-size:clamp(30px,4vw,40px)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,60px) max(5vw,16px)}
+.alt{background:var(--paper)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nav{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:8px max(4vw,8px);border-bottom:3px solid var(--green);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.nav a{text-decoration:none;color:var(--green);font-weight:700;font-size:18px;padding:8px 16px;border-radius:12px;min-height:48px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--green-l);outline:3px solid var(--gold);outline-offset:1px}
+.hero{background:linear-gradient(#dcEEF6,#f5f9f5 85%);padding-bottom:0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 40px;align-items:center}
+.tag{display:inline-block;background:var(--paper);border:2px solid var(--green);color:var(--green);border-radius:999px;padding:2px 16px;font-size:17px;font-weight:700;margin-bottom:14px}
+.hero h1{font-size:clamp(40px,6vw,62px);font-weight:900;color:var(--green)}
+.sub{margin:14px 0 0;font-size:20px;color:var(--ink2)}
+.dates{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(24px,3vw,30px);margin-top:12px;color:var(--gold);white-space:nowrap}
+.count{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 4px 0 var(--line)}
+.count p{margin:0 0 8px;font-size:18px;font-weight:700;color:var(--ink2)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.cd b{display:block;font-family:"Noto Serif TC",serif;font-size:clamp(34px,5vw,48px);line-height:1.1;font-variant-numeric:tabular-nums;color:var(--green)}
+.cd span{font-size:17px;color:var(--ink2)}
+.pano{position:relative;height:clamp(190px,28vw,300px);margin-top:24px}
+.pano svg{position:absolute;inset:0;width:100%;height:100%}
+.sec-head{margin-bottom:20px}
+.sec-head p{margin:6px 0 0;color:var(--ink2);font-size:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:22px}
+.alt .card{background:var(--bg)}
+.ticket{border-left:8px solid var(--green2)}
+.ticket h3{font-size:22px;margin-bottom:14px}
+.leg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
+.leg .t{font-family:"Noto Serif TC",serif;font-size:clamp(34px,4vw,42px);font-weight:900;line-height:1;white-space:nowrap;color:var(--green)}
+.leg .ap{font-size:17px;color:var(--ink2);margin-top:6px}
+.leg .mid{text-align:center;font-size:16px;color:var(--ink2);border-top:3px dashed var(--line);padding-top:6px}
+.leg .r{text-align:right}
+.meta{display:grid;gap:4px;margin:16px 0 0;padding:0;list-style:none;font-size:18px}
+.meta li::before{content:'・';color:var(--green)}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
+.contact{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 16px;min-height:72px}
+.contact>div{flex:1 1 11em;min-width:0}
+.contact b{display:block}
+.contact span{color:var(--ink2);font-size:16px}
+.contact a{margin-left:auto;font-family:"Noto Serif TC",serif;font-weight:900;font-size:24px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--red)}
+.hotel .when{display:inline-block;background:var(--gold-l);color:var(--gold);font-weight:700;border-radius:10px;padding:2px 12px;font-size:18px}
+.hotel h3{font-size:26px;margin:10px 0 10px}
+.hotel ul{margin:0;padding-left:1.1em}
+.hotel li{margin-bottom:6px}
+.hotel .addr{font-size:17px;color:var(--ink2);margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}
+.hotel .go{margin-top:10px;background:var(--green-l);border-radius:12px;padding:10px 14px;font-size:17px}
+.hotel .go b{color:var(--green)}
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.4em,1fr));gap:10px;margin-bottom:18px}
+.pick{font:inherit;text-align:left;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:16px;padding:10px 14px;min-height:72px;cursor:pointer;line-height:1.35}
+.pick b{font-family:"Noto Serif TC",serif;font-size:22px;color:var(--green);margin-right:6px}
+.pick span{display:block;font-size:16px;color:var(--ink2)}
+.pick[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.pick[aria-pressed=true] b,.pick[aria-pressed=true] span{color:#fff}
+.pick:focus-visible,.big:focus-visible,.chip:focus-visible,.check input:focus-visible,.place:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.day{background:var(--paper);border:2px solid var(--line);border-radius:24px;overflow:hidden}
+.vig{background:linear-gradient(var(--sky),#f4faf6);height:clamp(150px,22vw,210px);position:relative;border-bottom:2px solid var(--line)}
+.vig svg{position:absolute;inset:0;width:100%;height:100%}
+.day-body{padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px 36px}
+.day-head{grid-column:1/-1}
+.day-no{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(34px,4.4vw,46px);color:var(--green);line-height:1;margin-right:12px}
+.day-date{font-weight:700;font-size:22px}
+.day-title{font-size:clamp(26px,3vw,32px);margin-top:8px}
+.total{display:inline-block;margin-top:10px;font-size:17px;font-weight:700;color:var(--green);background:var(--green-l);border-radius:999px;padding:4px 14px}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:2px dashed var(--line)}
+.sched li:last-child{border-bottom:0}
+.sched .tm{font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.3}
+.sched .what{font-weight:700;font-size:20px}
+.sched .note{display:block;font-size:17px;color:var(--ink2);margin-top:2px}
+.sched li.mv{padding:8px 0;font-size:17px;color:var(--ink2);background:linear-gradient(var(--green2),var(--green2)) 2.2em 0/3px 100% no-repeat;border-bottom:2px dashed var(--line)}
+.sched .mode{justify-self:start;align-self:start;font-size:15px;font-weight:700;background:var(--paper);border:2px solid var(--green2);color:var(--green);border-radius:999px;padding:1px 10px;white-space:nowrap;position:relative}
+.sched .dur{font-weight:700;color:var(--ink);white-space:nowrap}
+.sched .ride{display:inline-block;margin-top:4px;font-size:16px;font-weight:700;color:var(--green);background:var(--green-l);border-radius:8px;padding:0 10px;white-space:nowrap}
+.who{display:inline-block;font-size:15px;font-weight:700;border-radius:999px;padding:0 10px;margin-right:8px;background:var(--green2);color:#fff;vertical-align:2px}
+.who.b{background:var(--gold);color:#fff}
+.flag{display:inline-block;font-size:15px;font-weight:700;background:var(--red-l);color:var(--red);border:2px solid var(--red);border-radius:999px;padding:0 10px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.flag.ok{background:var(--green-l);border-color:var(--green2);color:var(--green)}
+.side{display:grid;gap:14px;align-content:start}
+.box{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.box h4{margin:0 0 4px;font-size:17px;color:var(--green);font-weight:700}
+.box p{margin:0}
+.temp{font-family:"Noto Serif TC",serif;font-size:32px;font-weight:900;white-space:nowrap}
+.daynav{display:flex;justify-content:space-between;gap:12px;padding:0 clamp(18px,3vw,32px) clamp(18px,3vw,28px)}
+.big{font:inherit;font-weight:700;font-size:19px;border:2px solid var(--green);background:var(--paper);color:var(--green);border-radius:14px;padding:10px 18px;min-height:56px;cursor:pointer}
+.big:disabled{opacity:.35;cursor:default}
+.legend{margin-top:12px;font-size:17px;color:var(--ink2)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font:inherit;font-weight:700;font-size:18px;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:6px 16px;min-height:52px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.chip i{display:inline-block;width:14px;height:14px;border-radius:50%}
+.mapfig{position:relative;height:clamp(380px,55vw,580px);border-radius:20px;overflow:hidden;border:2px solid var(--line);background:var(--sea)}
+.mapfig svg{position:absolute;inset:0;width:100%;height:100%}
+.mapfig text{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.places{display:block;margin-top:22px}
+.plcats{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.6em,1fr));gap:8px;margin-bottom:12px}
+.plcat{font:inherit;font-weight:700;font-size:19px;border:3px solid var(--line);background:var(--paper);color:var(--green);border-radius:14px;min-height:56px;cursor:pointer;padding:6px 10px}
+.plcat span{display:inline-block;margin-left:6px;font-size:15px;color:var(--ink2);font-weight:400}
+.plcat[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.plcat[aria-selected=true] span{color:#e2f0e7}
+.plcat:focus-visible,.plonly input:focus-visible,.plinks a:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.plbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-bottom:6px}
+.plonly{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;min-height:44px;cursor:pointer}
+.plonly input{width:24px;height:24px;accent-color:var(--green)}
+.plhint{font-size:16px;color:var(--ink2);margin:4px 0}
+.plarea{font-size:22px;margin:20px 0 10px;color:var(--green);border-bottom:2px solid var(--line);padding-bottom:4px}
+.pcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20em),1fr));gap:12px}
+.pc{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.pc.unplanned{background:#f1f3f2;border-style:dashed}
+.pc h4{margin:0;font-size:20px;line-height:1.35;color:var(--ink)}
+.pc p{margin:0;font-size:17px}
+.pc .dish b,.pc .pinfo b{display:inline-block;font-size:14px;font-weight:700;color:var(--green);background:var(--green-l);border-radius:6px;padding:0 6px;margin-right:6px}
+.pc .pinfo{color:var(--ink2);font-size:16px}
+.pbadges{display:flex;flex-wrap:wrap;gap:6px}
+.pbadges .etag{margin-left:0}
+.pbadge{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:1px 10px}
+.pbadge.on{background:var(--green2);color:#fff}
+.pbadge.off{background:#d9dedb;color:#3d4743}
+.etag.no{background:var(--red-l);border-color:var(--red);color:var(--red)}
+.plinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.plinks a{font-weight:700;font-size:16px;text-decoration:none;border-radius:10px;padding:6px 12px;min-height:40px;display:inline-flex;align-items:center;border:2px solid var(--green2);color:var(--green);background:var(--paper)}
+.plinks a.pl-buy{border-color:var(--red);color:#fff;background:var(--red)}
+
+.place{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 16px;text-decoration:none;color:var(--ink);min-height:68px}
+.place b{display:block;font-size:19px}
+.place span{font-size:16px;color:var(--ink2)}
+.place i{font-style:normal;color:var(--green);font-weight:700;white-space:nowrap;font-size:17px}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.lists h3{font-size:24px;margin-bottom:6px}
+.check{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:2px solid var(--line);cursor:pointer;min-height:56px}
+.check input{width:30px;height:30px;margin:0;accent-color:var(--green2);flex:none}
+.check.done span{text-decoration:line-through;color:var(--ink2)}
+.progress{font-weight:700;color:var(--green)}
+footer{background:var(--green-l);font-size:17px;border-top:3px solid var(--green)}
+footer p{margin:0 0 8px}
+.box.eat{grid-column:1/-1;background:var(--paper)}
+.eatnote{font-size:16px;color:var(--ink2);margin:0 0 8px!important}
+.eatlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:10px 18px}
+.eatlist li{border-top:2px dashed var(--line);padding-top:8px}
+.eatlist a,.eatlist b{font-weight:700;font-size:19px;color:var(--green);text-decoration:none}
+.eatlist a:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.eatlist span:not(.etag){display:block;font-size:16px;color:var(--ink2)}
+.etag{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:0 9px;margin-left:8px;vertical-align:2px;border:2px solid}
+.etag.veg{background:var(--green-l);border-color:var(--green2);color:var(--green)}
+.etag.veg2{background:#eef6f1;border-color:#7fae94;color:var(--green)}
+.etag.ask{background:var(--gold-l);border-color:var(--gold);color:var(--gold)}
+.etag.sweet{background:#fbeef3;border-color:#c0607e;color:#9b3456}
+.mart{margin-top:22px}
+.mart ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px}
+.mart li{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.mart li a{font-weight:700;font-size:19px;color:var(--green);text-decoration:none}
+.mart li span{display:block;font-size:16px;color:var(--ink2)}
+.day-body.split{grid-template-columns:minmax(0,1fr)}
+.grpbar{display:none}
+.segq{margin:0 0 8px;font-size:17px;font-weight:700;color:var(--ink2)}
+.segs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.seg{font:inherit;text-align:left;border:3px solid var(--line);background:var(--paper);color:var(--ink);border-radius:16px;padding:10px 14px;min-height:72px;cursor:pointer;line-height:1.35}
+.seg b{display:block;font-size:22px;color:var(--green)}
+.seg span{display:block;font-size:16px;color:var(--ink2)}
+.seg[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.seg[aria-pressed=true] b,.seg[aria-pressed=true] span{color:#fff}
+.colB .seg[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+.seg:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px;align-items:start}
+.col{display:grid;gap:12px;align-content:start}
+.col .total{justify-self:start;margin-top:0}
+.colh{margin:0;font-family:"Noto Serif TC",serif;font-size:24px;color:#fff;border-radius:12px;padding:6px 14px}
+.colh.a{background:var(--green2)}.colh.b{background:var(--gold)}
+.cmp{width:100%;border-collapse:collapse;font-size:16px;background:var(--bg);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--paper);color:var(--ink2)}
+.cmp tbody th{white-space:nowrap;color:var(--green);background:var(--paper)}
+.cmp .on{background:var(--gold-l);font-weight:700}
+.box.eve{border-color:var(--gold);background:var(--gold-l)}
+.fcrain{font-family:"Noto Serif TC",serif;font-weight:900;font-size:24px;color:var(--green);margin:2px 0 6px!important}.fcspot{font-weight:700;margin-top:6px!important}.fcl{list-style:none;margin:0;padding:0;font-size:17px}.fcl li{margin-bottom:4px}.fcl b{display:block;font-size:15px;color:var(--ink2);font-weight:700}.fcnorm{font-size:15px;color:var(--ink2);margin-top:8px!important}.fclink{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.jpcard h3{font-size:22px;margin-bottom:10px}.jp{font-size:20px;line-height:1.8;margin:0 0 10px;background:var(--bg);border-radius:12px;padding:12px 14px}.zh{font-size:16px;color:var(--ink2);margin:0 0 12px}
+#backup .card h3{font-size:22px;margin-bottom:8px}
+@media(max-width:900px){.grpbar{display:block}.cols{grid-template-columns:minmax(0,1fr)}.cols[data-grp=A] .colB,.cols[data-grp=B] .colA{display:none}}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.day-body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero-top{grid-template-columns:minmax(0,1fr)}.grid2,.lists{grid-template-columns:minmax(0,1fr)}.nav a{font-size:17px;padding:6px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.puff{animation:none!important}}
+@media(prefers-reduced-motion:no-preference){.puff{animation:drift 9s ease-in-out infinite alternate}@keyframes drift{from{transform:translateX(0)}to{transform:translateX(18px)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <symbol id="o-plane" viewBox="-75 -55 150 110"><g transform="rotate(-16)"><path d="M-6 -7 L-30 -48 L-15 -48 L22 -7Z" fill="#1f5c43"/><path d="M-6 7 L-30 48 L-15 48 L22 7Z" fill="#2b7556"/><path d="M-62 0 Q-62 -10 -49 -10 L46 -10 Q68 -10 72 0 Q68 10 46 10 L-49 10 Q-62 10 -62 0Z" fill="#fff" stroke="#1f5c43" stroke-width="3"/><path d="M-52 -8 L-64 -32 L-53 -32 L-38 -8Z" fill="#c9a24a"/><g fill="#1f5c43"><circle cx="32" cy="-2" r="2.6"/><circle cx="22" cy="-2" r="2.6"/><circle cx="12" cy="-2" r="2.6"/><circle cx="2" cy="-2" r="2.6"/><circle cx="-8" cy="-2" r="2.6"/></g><path d="M54 -6 Q63 -6 66 0 L54 0Z" fill="#1f5c43"/></g></symbol>
+  <symbol id="o-train" viewBox="0 0 220 56"><rect x="4" y="4" width="196" height="40" rx="14" fill="#1f5c43"/><path d="M180 4 Q216 6 216 30 Q216 44 200 44 L180 44Z" fill="#2b7556"/><rect x="4" y="32" width="212" height="6" fill="#c9a24a"/><g fill="#f4efdf"><rect x="16" y="12" width="22" height="14" rx="3"/><rect x="46" y="12" width="22" height="14" rx="3"/><rect x="76" y="12" width="22" height="14" rx="3"/><rect x="106" y="12" width="22" height="14" rx="3"/><rect x="136" y="12" width="22" height="14" rx="3"/><path d="M186 12 L202 12 Q208 14 209 24 L186 24Z"/></g><g fill="#2a2a2a"><circle cx="34" cy="48" r="7"/><circle cx="58" cy="48" r="7"/><circle cx="150" cy="48" r="7"/><circle cx="174" cy="48" r="7"/></g></symbol>
+  <symbol id="o-bus" viewBox="0 0 220 72"><rect x="4" y="6" width="208" height="52" rx="10" fill="#ffffff" stroke="#38463f" stroke-width="3"/><rect x="4" y="40" width="208" height="7" fill="#c8402a"/><rect x="4" y="47" width="208" height="4" fill="#2b5fa8"/><g fill="#2c3e50"><rect x="14" y="14" width="150" height="20" rx="4"/><path d="M174 14 L200 14 Q206 16 207 34 L174 34Z"/></g><g fill="#ffffff" opacity=".35"><rect x="20" y="16" width="30" height="5"/><rect x="70" y="16" width="30" height="5"/><rect x="120" y="16" width="30" height="5"/></g><g fill="#2a2a2a"><circle cx="46" cy="60" r="9"/><circle cx="170" cy="60" r="9"/></g><g fill="#9aa39e"><circle cx="46" cy="60" r="3.5"/><circle cx="170" cy="60" r="3.5"/></g><rect x="200" y="38" width="8" height="5" rx="2" fill="#e0b544"/></symbol>
+  <symbol id="o-castle" viewBox="0 0 150 130"><path d="M18 128 L30 84 L120 84 L132 128Z" fill="#b8b0a2"/><g stroke="#9a9184" stroke-width="2"><path d="M24 106 H126"/><path d="M28 94 H122"/><path d="M21 118 H129"/></g><rect x="34" y="66" width="82" height="20" fill="#262626"/><rect x="34" y="66" width="82" height="5" fill="#f3efe6"/><path d="M22 70 L128 70 L114 58 L36 58Z" fill="#3b3b3b"/><rect x="46" y="42" width="58" height="18" fill="#262626"/><rect x="46" y="42" width="58" height="5" fill="#f3efe6"/><path d="M34 46 L116 46 L104 34 L46 34Z" fill="#3b3b3b"/><rect x="58" y="20" width="34" height="16" fill="#262626"/><rect x="58" y="20" width="34" height="4" fill="#f3efe6"/><path d="M48 24 L102 24 L92 12 L58 12Z" fill="#3b3b3b"/><g fill="#c9a24a"><circle cx="50" cy="11" r="3"/><circle cx="100" cy="11" r="3"/></g><g fill="#f3efe6"><rect x="62" y="74" width="6" height="8"/><rect x="82" y="74" width="6" height="8"/><rect x="72" y="50" width="6" height="8"/></g></symbol>
+  <symbol id="o-torii" viewBox="0 0 140 110"><rect x="32" y="26" width="10" height="82" fill="#c8402a"/><rect x="98" y="26" width="10" height="82" fill="#c8402a"/><rect x="18" y="36" width="104" height="8" fill="#c8402a"/><path d="M6 20 Q70 6 134 20 L132 28 Q70 16 8 28Z" fill="#c8402a"/><path d="M6 20 Q70 6 134 20 L133 16 Q70 2 7 16Z" fill="#2a2a2a"/><rect x="66" y="26" width="8" height="12" fill="#c8402a"/><rect x="28" y="102" width="18" height="6" fill="#2a2a2a"/><rect x="94" y="102" width="18" height="6" fill="#2a2a2a"/></symbol>
+  <symbol id="o-boat" viewBox="0 0 220 120"><line x1="182" y1="18" x2="206" y2="118" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/><rect x="172" y="44" width="16" height="30" rx="5" fill="#1f5c43"/><circle cx="180" cy="38" r="7" fill="#e6c8a8"/><path d="M164 36 L180 22 L196 36Z" fill="#d9bf86"/><path d="M8 88 Q20 106 110 106 Q196 106 212 84 L200 84 Q186 96 110 96 Q34 96 20 88Z" fill="#8a5a2b"/><path d="M14 86 Q30 92 110 92 Q190 92 206 82" stroke="#6b4422" stroke-width="3" fill="none"/><rect x="62" y="70" width="84" height="20" rx="6" fill="#c8402a"/><rect x="62" y="70" width="84" height="5" rx="2" fill="#e8705a"/><g fill="#3a3a3a"><circle cx="80" cy="60" r="8"/><circle cx="104" cy="58" r="8"/><circle cx="128" cy="60" r="8"/></g><g fill="#2b7556"><rect x="72" y="64" width="16" height="10" rx="4"/><rect x="96" y="62" width="16" height="12" rx="4"/></g><rect x="120" y="64" width="16" height="10" rx="4" fill="#c9a24a"/></symbol>
+  <symbol id="o-tree" viewBox="0 0 100 150"><rect x="44" y="120" width="12" height="20" fill="#7a5530"/><path d="M50 12 L84 62 L66 62 L92 100 L70 100 L96 128 L4 128 L30 100 L8 100 L34 62 L16 62Z" fill="#2b7556"/><path d="M50 12 L84 62 L66 62 L92 100 L70 100 L96 128 L50 128Z" fill="#1f5c43"/><path d="M50 2 L54 12 L64 12 L56 18 L59 28 L50 22 L41 28 L44 18 L36 12 L46 12Z" fill="#e0b544"/><g><circle cx="40" cy="54" r="4" fill="#e0b544"/><circle cx="60" cy="72" r="4" fill="#c8402a"/><circle cx="32" cy="88" r="4" fill="#fff"/><circle cx="66" cy="96" r="4" fill="#e0b544"/><circle cx="46" cy="110" r="4" fill="#c8402a"/><circle cx="76" cy="118" r="4" fill="#fff"/><circle cx="22" cy="118" r="4" fill="#e0b544"/><circle cx="52" cy="40" r="3.5" fill="#fff"/></g><rect x="30" y="134" width="40" height="10" rx="3" fill="#c8402a"/></symbol>
+  <symbol id="o-mtn" viewBox="0 0 240 100"><path d="M0 100 L84 18 L104 34 L122 14 L240 100Z" fill="#8db7a0"/><path d="M84 18 L104 34 L122 14 L134 24 L112 40 L100 30 L72 56Z" fill="#a9cdb8"/><path d="M122 14 L240 100 L170 100 L150 60Z" fill="#76a58b"/></symbol>
+  <symbol id="v-d1" viewBox="0 0 320 160"><rect y="128" width="320" height="32" fill="#cfe4d6"/><path d="M0 26 Q80 54 160 26 T320 26" stroke="#8a5e0f" stroke-width="2" fill="none"/><g fill="#e0b544"><circle cx="20" cy="31" r="4"/><circle cx="60" cy="40" r="4" fill="#c8402a"/><circle cx="100" cy="40" r="4"/><circle cx="140" cy="31" r="4" fill="#c8402a"/><circle cx="180" cy="31" r="4"/><circle cx="220" cy="40" r="4" fill="#c8402a"/><circle cx="260" cy="40" r="4"/><circle cx="300" cy="31" r="4" fill="#c8402a"/></g><rect x="196" y="70" width="104" height="60" rx="4" fill="#fff" stroke="#c6d6cc" stroke-width="3"/><g fill="#e3f1f7"><rect x="206" y="82" width="20" height="16"/><rect x="236" y="82" width="20" height="16"/><rect x="266" y="82" width="20" height="16"/></g><rect x="236" y="106" width="24" height="24" fill="#1f5c43"/><use href="#o-tree" x="90" y="40" width="80" height="120"/><use href="#o-plane" x="10" y="44" width="80" height="56"/></symbol>
+  <symbol id="v-d2" viewBox="0 0 320 160"><path d="M0 96 Q80 56 160 86 T320 74 V160 H0Z" fill="#cfe5d6"/><path d="M0 116 Q100 96 200 112 T320 106 V160 H0Z" fill="#a9d1b6"/><rect y="132" width="320" height="12" fill="#9aa39e"/><g fill="#ffffff"><rect x="10" y="137" width="22" height="2"/><rect x="60" y="137" width="22" height="2"/><rect x="110" y="137" width="22" height="2"/><rect x="160" y="137" width="22" height="2"/><rect x="210" y="137" width="22" height="2"/><rect x="260" y="137" width="22" height="2"/></g><use href="#o-mtn" x="190" y="34" width="130" height="56"/><use href="#o-bus" x="50" y="76" width="190" height="62"/><g class="puff" fill="#fff"><ellipse cx="60" cy="30" rx="26" ry="9"/><ellipse cx="76" cy="24" rx="16" ry="9"/></g></symbol>
+  <symbol id="v-d3" viewBox="0 0 320 160"><circle cx="270" cy="34" r="18" fill="#f7ecd3"/><use href="#o-mtn" x="40" y="22" width="240" height="100"/><ellipse cx="160" cy="138" rx="170" ry="30" fill="#bfe0ea"/><g fill="#fff" opacity=".85"><rect x="30" y="104" width="160" height="10" rx="5"/><rect x="120" y="118" width="170" height="9" rx="4.5"/><rect x="60" y="130" width="120" height="8" rx="4"/></g><use href="#o-torii" x="214" y="104" width="42" height="34"/><g fill="#1f5c43"><path d="M10 136 L24 96 L38 136Z"/><path d="M28 140 L44 104 L60 140Z"/><path d="M280 140 L296 100 L312 140Z"/></g></symbol>
+  <symbol id="v-d4" viewBox="0 0 320 160"><path d="M0 120 Q160 100 320 120 V160 H0Z" fill="#cfe4d6"/><use href="#o-castle" x="96" y="18" width="128" height="112"/><g fill="#2b7556"><circle cx="40" cy="112" r="22"/><circle cx="64" cy="122" r="16"/><circle cx="278" cy="112" r="22"/><circle cx="254" cy="124" r="15"/></g><g fill="#e0b544"><circle cx="30" cy="100" r="9"/><circle cx="290" cy="98" r="9"/></g><g fill="#c8402a"><path d="M70 150 q6 -16 12 0z"/><path d="M236 150 q6 -16 12 0z"/></g></symbol>
+  <symbol id="v-d5" viewBox="0 0 320 160"><path d="M0 92 Q90 74 170 90 L170 104 H0Z" fill="#cfe4d6"/><use href="#o-torii" x="22" y="40" width="70" height="56"/><g fill="#f2a7b8"><circle cx="128" cy="34" r="6"/><circle cx="142" cy="44" r="5"/><circle cx="116" cy="50" r="5"/></g><path d="M100 60 Q120 40 150 30" stroke="#6b4a2a" stroke-width="3" fill="none"/><rect y="104" width="320" height="56" fill="#bfe0ea"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 130 h30"/><path d="M90 146 h40"/><path d="M240 140 h40"/></g><rect x="200" y="20" width="8" height="90" fill="#6b4a2a"/><g stroke="#4f8f63" stroke-width="3" fill="none"><path d="M204 24 Q186 60 182 96"/><path d="M204 24 Q196 60 194 100"/><path d="M204 24 Q214 60 216 98"/><path d="M204 24 Q230 56 236 92"/><path d="M204 24 Q172 50 166 84"/></g></symbol>
+  <symbol id="v-d6" viewBox="0 0 320 160"><g class="puff" fill="#fff"><ellipse cx="70" cy="120" rx="50" ry="16"/><ellipse cx="96" cy="110" rx="30" ry="18"/><ellipse cx="250" cy="44" rx="40" ry="13"/><ellipse cx="270" cy="36" rx="22" ry="13"/></g><use href="#o-plane" x="90" y="30" width="150" height="110"/><rect y="146" width="320" height="14" fill="#cfe4d6"/></symbol>
+</defs>
+</svg>
+
+<nav class="nav" aria-label="頁內導覽"><a href="#home">首頁</a><a href="#days">每日行程</a><a href="#map">地圖</a><a href="#flights">航班電話</a><a href="#hotels">住宿</a><a href="#lists">清單</a><a href="#cards">飲食卡</a><a href="#backup">備案</a></nav>
+
+<header class="band hero" id="home">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <span class="tag">家族自由行・6 天 5 夜・6 人</span>
+        <h1>福岡 × 由布院<br>家族旅行手帖</h1>
+        <p class="sub">由布院溫泉、金鱗湖晨霧、由布院寺社、熊本城和服、太宰府、博多聖誕燈</p>
+        <div class="dates">2026.12.15（二）→ 12.20（日）</div>
+      </div>
+      <div class="count" aria-live="polite">
+        <p id="cd-label">距離桃園起飛（12/15 下午 2:45）還有</p>
+        <div class="cd"><div><b id="cd-d">0</b><span>天</span></div><div><b id="cd-h">00</b><span>小時</span></div><div><b id="cd-m">00</b><span>分</span></div><div><b id="cd-s">00</b><span>秒</span></div></div>
+      </div>
+    </div>
+    <div class="pano"><svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="插圖：由布岳、由布院之森列車、熊本城、鳥居與聖誕樹">
+      <circle cx="1040" cy="70" r="46" fill="#f7ecd3"/>
+      <g class="puff" fill="#fff"><ellipse cx="150" cy="70" rx="60" ry="18"/><ellipse cx="185" cy="58" rx="36" ry="20"/><ellipse cx="720" cy="50" rx="50" ry="15"/><ellipse cx="748" cy="40" rx="28" ry="15"/></g>
+      <use href="#o-mtn" x="280" y="40" width="520" height="216"/>
+      <path d="M0 210 Q200 160 420 196 T840 186 T1200 176 V300 H0Z" fill="#cfe5d6"/>
+      <path d="M0 246 Q260 214 520 240 T1200 228 V300 H0Z" fill="#a9d1b6"/>
+      <rect y="232" width="1200" height="6" fill="#7a6a55"/>
+      <use href="#o-train" x="380" y="186" width="250" height="64"/>
+      <use href="#o-castle" x="860" y="72" width="190" height="165"/>
+      <use href="#o-torii" x="70" y="140" width="130" height="102"/>
+      <use href="#o-tree" x="1090" y="150" width="64" height="96"/>
+      <path d="M560 300 Q640 262 760 266 T1200 270 V300Z" fill="#bfe0ea"/>
+      <use href="#o-plane" x="250" y="10" width="120" height="88"/>
+    </svg></div>
+  </div>
+</header>
+
+<section class="band alt" id="days">
+  <div class="wrap">
+    <div class="sec-head"><h2>每日行程</h2><p>點下面的日子看那一天。A 組＝爸爸、媽媽、兩個女兒；B 組＝阿嬤、姑姑。</p></div>
+    <div class="picker" id="picker" aria-label="選擇哪一天"></div>
+    <article class="day" id="day" aria-live="polite"></article>
+    <p class="legend">天氣框是 tenki.jp 和 Weathernews 兩家的預報（12/6 傍晚抓取），下面附往年 12 月平均；每天更新的預報看<a href="https://claude.ai/artifact/CuexF6ew3PSkwNqmmdUUnB" target="_blank" rel="noopener noreferrer">天氣儀表板</a>。</p>
+  </div>
+</section>
+
+<section class="band" id="map">
+  <div class="wrap">
+    <div class="sec-head"><h2>地圖</h2><p>點日子看那天怎麼走。地圖下面依飯店、巴士站、車站、餐廳、景點分類，每個地點都可以開 Google 地圖導航。</p></div>
+    <div class="chips" id="mapbar" aria-label="地圖顯示哪一天"></div>
+    <div class="mapfig"><svg id="map-svg" role="img" aria-label="九州北部示意地圖：博多、太宰府、熊本、由布院的位置與每天的移動路線"></svg></div>
+    <p class="legend">海岸線是簡化的示意圖，地點位置照經緯度畫。</p>
+    <div class="places" id="places"></div>
+  </div>
+</section>
+
+<section class="band alt" id="flights">
+  <div class="wrap">
+    <div class="sec-head"><h2>航班</h2><p>時間都是當地時間，日本比台灣快 1 小時。</p></div>
+    <div class="grid2">
+      <article class="card ticket">
+        <h3>去程　12/15（二）星宇 JX840</h3>
+        <div class="leg"><div><div class="t">14:45</div><div class="ap">桃園</div></div><div class="mid">飛約 2 小時 15 分</div><div class="r"><div class="t">18:00</div><div class="ap">福岡國際線</div></div></div>
+        <ul class="meta"><li>每人托運 1 件 23 公斤、手提 7 公斤</li><li>落地後坐大型計程車，或到 1 樓 6・7 號站牌坐巴士去博多站</li><li>阿嬤、姑姑是 Alaska 里程票，其他四人現金票；兩組分開確認行李額度和阿嬤的蛋奶素特別餐</li></ul>
+      </article>
+      <article class="card ticket">
+        <h3>回程　12/20（日）星宇 JX843</h3>
+        <div class="leg"><div><div class="t">12:10</div><div class="ap">福岡國際線</div></div><div class="mid">飛約 2 小時 40 分</div><div class="r"><div class="t">13:50</div><div class="ap">桃園</div></div></div>
+        <ul class="meta"><li>每人托運 1 件 23 公斤、手提 7 公斤</li><li>08:30 退房，約 09:00 到機場（起飛前約 3 小時）</li></ul>
+      </article>
+    </div>
+    <div style="margin-top:32px">
+      <div class="sec-head"><h2 style="font-size:28px">重要電話</h2><p>手機點不動的話，就照著號碼撥。</p></div>
+      <div class="contacts">
+        <div class="contact"><div><b>警察</b><span>日本境內</span></div><a href="tel:110">110</a></div>
+        <div class="contact"><div><b>救護車、消防</b><span>日本境內</span></div><a href="tel:119">119</a></div>
+        <div class="contact"><div><b>駐福岡辦事處急難救助</b><span>24 小時，車禍、搶劫、生命危險時</span></div><a href="tel:09019229740">090-1922-9740</a></div>
+        <div class="contact"><div><b>二本之葦束</b><span>由布院的旅館、17:00 接送</span></div><a href="tel:0977842664">0977-84-2664</a></div>
+        <div class="contact"><div><b>湯布院 神樂</b><span>D2 午餐</span></div><a href="tel:0977759570">0977-75-9570</a></div>
+        <div class="contact"><div><b>由布市觀光案內所</b><span>備案：辻馬車預約</span></div><a href="tel:0977842446">0977-84-2446</a></div>
+        <div class="contact"><div><b>WA Collection 城彩苑店</b><span>D4 A 組借和服</span></div><a href="tel:0962457379">096-245-7379</a></div>
+        <div class="contact"><div><b>WA Collection 水前寺店</b><span>D4 A 組還和服</span></div><a href="tel:0963626439">096-362-6439</a></div>
+        <div class="contact"><div><b>Rota Cafe</b><span>D4 B 組午餐</span></div><a href="tel:0927381414">092-738-1414</a></div>
+        <div class="contact"><div><b>梅の花 自然庵</b><span>D5 晚餐</span></div><a href="tel:0929287787">092-928-7787</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="hotels">
+  <div class="wrap">
+    <div class="sec-head"><h2>住宿</h2><p>共 5 晚，每次都是 2 間房。最下面有飯店附近的超市。</p></div>
+    <div class="grid3">
+      <article class="card hotel">
+        <span class="when">12/15（二）住 1 晚</span>
+        <h3>Dream Inn Hakata</h3>
+        <ul><li>房間有廚房、洗衣烘衣機</li><li>下午 3 點後入住，早上 10 點前退房</li><li>12/16–17 大行李寄放在這裡</li></ul>
+        <div class="go"><b>怎麼去</b>：博多站筑紫口走路約 11 分。最近的地鐵是博多站（機場線），最近的巴士站是「駅南二丁目」。</div>
+        <div class="addr">福岡市博多區博多駅南 2-11-25</div>
+      </article>
+      <article class="card hotel">
+        <span class="when">12/16（三）住 1 晚</span>
+        <h3>二本之葦束（由布院）</h3>
+        <ul><li>全館 13 棟獨棟小屋，8 個包租溫泉免費</li><li>晚餐懷石（18:00 或 18:30）、早餐；阿嬤蛋奶素已告知，等旅館書面確認</li><li>入住 15:00–18:00、退房 11:00；接送免費，要先約</li></ul>
+        <div class="go"><b>怎麼去</b>：由布院站坐計程車約 7 分，走路太遠。D2 請旅館 17:00 來接；過夜包用由布院站的ゆふいんチッキ寄到旅館。</div>
+        <div class="addr">由布市湯布院町川北 918-18</div>
+      </article>
+      <article class="card hotel">
+        <span class="when">12/17（四）起住 3 晚</span>
+        <h3>Dream Inn Hakata 主樓</h3>
+        <ul><li>2 間、各 3 張雙人床，同一層樓</li><li>有小廚房，阿嬤可以自己煮素湯</li><li>下午 3 點後入住，早上 10 點前退房</li></ul>
+        <div class="go"><b>去機場</b>：走到博多站筑紫口，坐直達巴士到國際線約 20–25 分。</div>
+        <div class="addr">和 12/15 同一個地址</div>
+      </article>
+    </div>
+    <article class="card mart">
+      <h3>自己煮：飯店附近買菜</h3>
+      <p style="margin:6px 0 0;color:var(--ink2)">Dream Inn 房間有小廚房。下面依離飯店遠近排列，走路時間是估計，出發前用地圖確認；營業時間也可能變動。</p>
+      <ul id="marts"></ul>
+    </article>
+  </div>
+</section>
+
+<section class="band alt" id="lists">
+  <div class="wrap">
+    <div class="sec-head"><h2>準備清單</h2><p>勾選會記在這支手機或電腦上。<span class="progress" id="progress"></span></p></div>
+    <div class="lists" id="lists-box"></div>
+    <button type="button" class="big" id="reset" style="margin-top:16px">全部取消勾選</button>
+  </div>
+</section>
+
+
+<section class="band" id="cards">
+  <div class="wrap">
+    <div class="sec-head"><h2>日文飲食卡</h2><p>點餐前拿給店員看，或按「複製」貼到翻譯 App。小孩的實際過敏原請先填好。</p></div>
+    <div class="grid2">
+      <article class="card jpcard"><h3>阿嬤：蛋奶素、熱食</h3>
+        <p class="jp" id="jp-a">食事制限について<br>ベジタリアンです。卵・乳製品は食べられます。<br>肉、魚、魚介類、かつお節、煮干し、肉や魚介類のエキスは食べられません。<br>だしは昆布だしのみでお願いします。<br>調味料やソースにも肉・魚介類の成分が入っていないか、ご確認をお願いします。<br>冷たい料理ではなく、温かい料理をお願いします。</p>
+        <p class="zh">蛋奶素，可吃蛋和奶製品；不吃肉、魚、海鮮、柴魚、小魚乾和肉魚萃取物。高湯只能用昆布，請確認調味料和醬汁，請給熱的料理。</p>
+        <button type="button" class="big copy" data-t="jp-a">複製日文</button></article>
+      <article class="card jpcard"><h3>Cara、Mira：花生、樹堅果過敏</h3>
+        <p class="jp" id="jp-k">食物アレルギーがあります。<br>子ども二人は、ピーナッツ（落花生）および木の実類にアレルギーがあります。<br>具体的なアレルゲン：＿＿＿＿＿＿＿＿<br>料理、調味料、ソース、お菓子などに含まれていないか、ご確認をお願いします。<br>同じ揚げ油、調理器具、調理台などを使用することによる混入の可能性についても教えてください。<br>安全に提供できるか分からない場合は、必ず教えてください。</p>
+        <p class="zh">兩個孩子對花生和樹堅果過敏（例：アーモンド 杏仁、くるみ 核桃、カシューナッツ 腰果、ヘーゼルナッツ 榛果、ピスタチオ 開心果，只寫醫師確認的）。請確認食材、醬汁、甜點，以及共用炸油、器具、料理台。不能確認安全就請直接說。純素不等於沒有堅果。日本急救電話 119。</p>
+        <button type="button" class="big copy" data-t="jp-k">複製日文</button></article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="backup">
+  <div class="wrap">
+    <div class="sec-head"><h2>備案</h2><p>原本的計畫不行，或還有力氣想多走時用。</p></div>
+    <div class="grid2">
+      <article class="card"><h3>D1 晚上：還有力氣想逛</h3><ol class="sched">
+        <li><span class="tm">20:00</span><span><span class="what">AMU PLAZA 9–10F 吃晚餐</span><span class="note">一整層都是餐廳，大家各點各的；阿嬤可以買 Evah Dining 素食便當</span></span></li>
+        <li><span class="tm">20:45</span><span><span class="what">Campbell Early 水果芭菲（AMU 9F）</span><span class="note">公主芭菲約 ¥2,980；11:00–22:00，最後點餐 21:30</span></span></li>
+        <li><span class="tm">21:15</span><span><span class="what">博多站前聖誕市集逛一下</span><span class="note">平日開到 23:00；小孩累了就回飯店（走路約 11 分）</span></span></li></ol></article>
+      <article class="card"><h3>各天的替代方案</h3><ul class="meta">
+        <li>D2 神樂不能確認素食：改 Siesta Organic Cafe，或車站附近陽だまり食堂</li>
+        <li>D2 旅館不能 17:00 來接：叫 2 台計程車，約 10–15 分</li>
+        <li>D3 中午走不動：觀光辻馬車，由布院站出發繞佛山寺、宇奈岐日女神社約 50 分，坐著就能參拜；大人 ¥2,500、4 歲到小學生 ¥1,800（2025 年資料），現金或 PayPay；當天 8:50 起在車站旁觀光案內所（0977-84-2446）預約，先到先得，御者只講日文。或改坐計程車，佛山寺可省</li>
+        <li>D3 晚上太累：Evah Dining 素食便當帶回飯店，聖誕市集縮短</li>
+        <li>D4 B 組 Rota Cafe 客滿：Evah Dining 便當回飯店加熱、THE MARKET F 或 Vegan Ramen YADOKARI</li>
+        <li>D5 午餐都不能確認：分開吃，阿嬤帶安全熱食；梅ヶ枝餅是紅豆餡麻糬，可以當點心</li>
+        <li>D5 旅人巴士客滿：改坐電車（藥院或天神轉西鐵）</li>
+        <li>下雨天：博多運河城、福岡亞洲美術館、波葉之湯（日歸溫泉）</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>行程依家族 MASTER v10（2026-12-06）整理，D2、D3、D5、D6 再細排（2026-12-06 更新）；餐廳取自<a href="https://claude.ai/artifact/WheHhVLvfvoRaA9h1gyaHd">福岡 IG 收藏清單</a>。</p>
+    <p>往年氣溫：氣象廳平年值，經 <a href="https://weather.time-j.net/Stations/JP/Fukuoka">weather.time-j.net</a> 整理。交通時間標「估計」的是大概值。</p>
+    <p>行程可能因天候、交通調整；車次與營業時間出發前請再確認。</p>
+  </div>
+</footer>
+
+<script>
+{
+const DAYS = [
+  {no:'D1', date:'12/15（二）', title:'抵達福岡，入住後早點休息', area:'福岡', lo:5.8, hi:12.6, items:[
+    {t:'08:00', x:'台南後壁出發，包車到桃園機場', n:'包車來回 NT$12,000；LINE 跟司機確認 6 人和行李件數。約 10:45–11:15 在服務區吃午餐，阿嬤的熱素食先準備好', f:'todo'},
+    {t:'11:45', x:'桃園機場報到，兩組訂位一起辦', n:'阿嬤、姑姑是 Alaska 里程票（S 艙），其他四人是現金票（N 艙），兩組分開確認座位、行李額度和阿嬤的蛋奶素特別餐。小孩的急救藥放隨身行李，不要托運'},
+    {t:'14:45', x:'星宇 JX840 飛福岡', n:'18:00 到福岡國際線；機上準備小孩的安全零食', m:'飛機', d:135, dt:'2 小時 15 分'},
+    {t:'18:00', x:'入境、領行李', n:'預留 60–90 分。Visit Japan Web 出發前先幫 6 人登錄'},
+    {t:'19:15', x:'去飯店（兩種方式都可以）', n:'【A 計程車】先約大型計程車（Jumbo），或叫 2–3 台一般計程車，約 20 分；6 件大行李放得下最重要。【B 巴士】國際線 1 樓 6・7 號站牌坐直達巴士到博多站筑紫口，約 20–25 分，大人 ¥400，只收 IC 卡或感應信用卡，車上沒有大行李架；下車後再走約 11 分到飯店', m:'計程車或巴士', d:25, dt:'約 20–35 分'},
+    {t:'19:45', x:'Dream Inn 入住，兩間房', n:'累的人先休息'},
+    {t:'20:00', w:'一位家長', x:'到博多站領由布院之森車票', n:'帶原付款信用卡和訂位資料；先查好 JR 取票方式和窗口營業時間'},
+    {t:'20:00', x:'晚餐：外帶回房，或附近簡單吃', n:'Evah Dining 素食便當、便利商店，或博多魚藏（都飯店 2F）內用。還有力氣想逛，看頁面最下面「備案」：AMU 晚餐、公主芭菲、聖誕市集'},
+    {t:'21:00', x:'休息', n:'聖誕市集改到 D3 晚上'}],
+    meal:'最安全是 Evah Dining 素食便當帶回房間。博多魚藏有素食選項，但高湯和堅果要先問。', tip:'6 人加 6 件大行李，坐計程車建議先約大型車；機場巴士不收現金、沒有大行李架。',
+    eat:[['博多魚藏（都飯店博多 2F）','筑紫口旁，11:00–15:00、17:00–23:00；有素食選項，先問昆布高湯和堅果，晚到要問最後點餐','博多魚蔵 都ホテル博多','要問'],
+      ['Evah Dining（博多站筑紫口）','純素便當、飯糰外帶，回飯店吃；有人回報不是每樣都純素，看標示','Evah Dining 博多駅','素食'],
+      ['房內自煮','飯店有小廚房；附近超市買白飯、豆腐、蔬菜、昆布','','']]},
+
+  {no:'D2', date:'12/16（三）', title:'坐巴士去由布院，金鱗湖、彩繪玻璃、湯之坪', area:'湯布院', lo:-0.8, hi:9.7, items:[
+    {t:'07:30', x:'房內吃早餐', n:'前一晚先買好'},
+    {t:'08:30', x:'退房，大行李寄放 Dream Inn 櫃台，只帶過夜包', n:'飯店已同意寄放到 12/17，最好拿到書面確認'},
+    {m:'走路', d:20, dt:'約 20–25 分', x:'飯店 → 博多站 → 博多巴士總站', n:'巴士總站在博多口那一側，高速巴士在 3 樓；預留找乘車處的時間'},
+    {t:'09:00', x:'到乘車處、上廁所', n:'1 樓みどり MILK STAND 可以買瓶裝牛奶（有由布院限定口味）'},
+    {t:'09:18', x:'高速巴士ゆふいん號 → 11:17 由布院站前', n:'哥哥已訂好，坐 2 號車（訂位號碼另外保管）；全車對號座，車上有廁所', f:'ok', m:'高速巴士', d:119, dt:'1 小時 59 分'},
+    {t:'11:20', x:'由布院站旁 YUFUiNFO：把過夜包寄送到旅館、上廁所', n:'ゆふいんチッキ 從車站送到旅館，09:00–15:00 收件，二本之葦束在配送名單內。準備現金。寄掉之後下午就能空手逛'},
+    {m:'走路', d:15, dt:'約 15 分', x:'由布院站 → 神樂', n:'走不動就坐計程車'},
+    {t:'11:50', x:'午餐：湯布院 神樂（待確認）', n:'現場蒸的蒸籠料理和蔬菜料理，餐廳資料寫有素食餐點；230 席，可以訂 6 人。週三有營業（週四公休）。先打 0977-75-9570 問：阿嬤的熱蔬菜蒸籠能不能只用昆布高湯、沾醬有沒有柴魚、小孩的堅果。不能確認就改 Siesta Organic Cafe', f:'todo'},
+    {m:'走路', d:5, dt:'約 5 分（估計）', x:'神樂 → 金鱗湖', n:'神樂就在金鱗湖附近'},
+    {t:'13:00', x:'金鱗湖、天祖神社', n:'湖底同時湧出溫泉和清水，湖邊步道一圈約 400 公尺；湖裡的鳥居是天祖神社的。telato 抹茶冰淇淋在附近'},
+    {t:'13:40', x:'茶房 天井棧敷 坐下來喝茶', n:'金鱗湖旁的老咖啡館，招牌蛋糕モンユフ；阿嬤在這裡好好休息'},
+    {m:'走路', d:10, dt:'約 10 分（估計）', x:'金鱗湖 → 由布院ステンドグラス美術館'},
+    {t:'14:20', x:'由布院ステンドグラス美術館（彩繪玻璃美術館）', n:'英國古董彩繪玻璃，還有一座像童話裡的小教堂「聖ロバート教會」，下午有自然光最漂亮。9:00–18:00；大人 ¥1,000、中小學生 ¥500（4 歲現場問）；館內不能拍照'},
+    {m:'走路', d:10, dt:'約 10 分（估計）', x:'美術館 → 湯之坪街道（金鱗湖這一頭）'},
+    {t:'15:20', x:'湯之坪街道：金鱗湖這一頭慢慢逛', n:'鞠智現做銅鑼燒（附設咖啡廳可坐）、Milch 布丁、SNOOPY 茶屋、湯の坪横丁。Floral Village 和靠車站那一段留到明天'},
+    {t:'16:45', x:'到跟旅館約好的地點集合', n:'接送地點先跟旅館確認，例如金鱗湖附近的停車場'},
+    {t:'17:00', x:'旅館接駁車來接，回去 check-in', n:'先打 0977-84-2664 請旅館 17:00 來接 6 人、約好地點；旅館不能接的話叫 2 台計程車', f:'todo', m:'接駁車', d:12, dt:'約 10–15 分（估計）'},
+    {t:'17:15', x:'二本之葦束入住、泡包租溫泉', n:'入住最晚 18:00；8 個包租湯免費。入住時順便請櫃台：明早 06:40 叫計程車、07:45 回程車'},
+    {t:'18:00', x:'旅館懷石晚餐', n:'晚餐 18:00 或 18:30，照旅館安排。阿嬤蛋奶素、昆布高湯、小孩堅果都已告知，請旅館書面確認'}],
+    meal:'午餐神樂（素食與高湯待確認）；晚餐旅館懷石。下午點心：telato、天井棧敷、鞠智銅鑼燒、Milch 布丁。', tip:'17:00 接送要先跟旅館約好地點。下午可能下雨，彩繪玻璃美術館和咖啡館都在室內；阿嬤在天井棧敷和鞠智坐著休息，累了可以先叫計程車回旅館。',
+    eat:[['湯布院 神樂','蒸籠料理、蔬菜料理；11:00–15:00（LO 14:00），週四休；0977-75-9570','湯布院 神楽','要問'],
+      ['Siesta Organic Cafe（神樂的備案）','車站附近，有純素餐點；營業日和熱食要先確認','Siesta Organic Cafe Yufuin','有素'],
+      ['茶房 天井棧敷','金鱗湖旁老咖啡館，モンユフ起司蛋糕','茶房 天井桟敷 湯布院','甜點'],
+      ['鞠智 cucuchi','現做銅鑼燒，附設咖啡廳可以坐','由布院 鞠智','甜點'],
+      ['由布院 Milch','由布院牛奶布丁、半熟起司蛋糕','由布院ミルヒ','甜點'],
+      ['古式手打ちそば 泉','金鱗湖旁蕎麥麵，湯和沾醬多半有柴魚','古式手打ちそば泉 湯布院','要問']]},
+
+  {no:'D3', date:'12/17（四）', title:'金鱗湖晨霧、寺社散步、Floral Village，坐由布院之森回博多', area:'湯布院', lo:-0.8, hi:9.7, items:[
+    {t:'06:40', w:'想去的人', x:'旅館代叫計程車去金鱗湖看晨霧', n:'前一晚請櫃台叫車；6 人要 2 台', m:'計程車', d:12, dt:'約 10–15 分（估計）'},
+    {t:'06:55', w:'想去的人', x:'金鱗湖晨霧', n:'日出約 7:10（估計）。天冷、晴、沒風的早上霧最濃，不保證每天有。待到 07:40'},
+    {t:'07:45', w:'想去的人', x:'坐計程車回旅館', n:'請去程的司機等，或前一晚就約好 07:45 來接。巴士沒有到旅館的路線、清晨班次也少，不建議坐巴士', m:'計程車', d:12, dt:'約 10–15 分（估計）'},
+    {t:'08:15', x:'全家旅館早餐', n:'沒去晨霧的人睡飽、泡湯'},
+    {t:'09:00', x:'泡湯、打包', n:'最後一次泡包租湯，慢慢收行李'},
+    {t:'10:30', x:'退房'},
+    {t:'10:40', x:'旅館接駁車到由布院站', n:'要先預約，確認 6 人和過夜包放得下', f:'todo', m:'接駁車', d:10, dt:'約 7–10 分'},
+    {t:'10:50', x:'由布院站寄過夜包', n:'YUFUiNFO 臨時寄放（09:00–17:00）或投幣置物櫃'},
+    {t:'11:00', x:'午餐：車站附近（待確認）', n:'山椒郎週二到週四公休，今天不能去。候選：Siesta Organic Cafe（有純素餐點）、陽だまり食堂（站旁約 3 分的家常定食）。都要先問熱食、昆布高湯和堅果', f:'todo'},
+    {m:'走路', d:15, dt:'約 15 分', x:'11:50 由布院站 → 宇奈岐日女神社', n:'往車站南邊走；累了坐計程車約 5 分'},
+    {t:'12:05', x:'宇奈岐日女神社（六所宮）', n:'由布院的守護神社，老杉林很安靜，保留颱風倒下的御神木切株；境內自由參觀'},
+    {m:'走路', d:15, dt:'約 15 分（估計）', x:'12:30 宇奈岐日女神社 → 佛山寺', n:'走田園小路；阿嬤累了就叫計程車'},
+    {t:'12:45', x:'佛山寺', n:'由布岳信仰的臨濟宗古寺，元祿年間的茅葺鐘樓門和石垣參道，杉林竹林圍繞；7:00–18:00，境內自由參觀'},
+    {m:'走路', d:15, dt:'約 15 分（估計）', x:'13:05 佛山寺 → 湯之坪街道 → Floral Village', n:'經過金鱗湖附近往湯之坪走；走不動就叫計程車'},
+    {t:'13:20', x:'湯布院 Floral Village', n:'英國科茨沃爾德風的童話小村莊：貓頭鷹之森手乘體驗、貓咪咖啡廳、公主和彼得兔商品，隔壁 Miffy 森之廚房的造型麵包。9:30–17:00，村莊免費（部分區域收費）；村裡廁所少，先上好'},
+    {t:'14:20', x:'往車站方向邊走邊買伴手禮', n:'B-speak 蛋糕捲（只在店頭賣）、日本茶 5toku 抹茶。最晚 15:05 到站'},
+    {t:'15:05', x:'由布院站：拿過夜包、上廁所、站旁足湯', n:'15:15 前一定要在車站'},
+    {t:'15:56', x:'由布院之森 4 號 → 18:10 博多', n:'2 號車 8ABCD＋9CD，車上可以睡午覺', f:'ok', m:'火車', d:134, dt:'2 小時 14 分'},
+    {t:'18:20', x:'晚餐：博多站附近（待選）', n:'看下面推薦；累的話 Evah Dining 素食便當帶回飯店吃'},
+    {t:'19:30', x:'博多站前聖誕市集・光之街博多', n:'博多口廣場，到 12/25，平日 16:00–23:00；阿嬤累了可以先回飯店'},
+    {m:'走路', d:11, x:'博多站 → Dream Inn'},
+    {t:'20:15', x:'Dream Inn 入住，領回大行李', n:'晚上的櫃台和行李領取方式先確認'}],
+    meal:'午餐車站附近（待確認）；晚餐博多站附近。點心：B-speak 蛋糕捲、5toku 抹茶。', tip:'目前預報這天可能下雨，晨霧機會不大：沒霧就在旅館大露天風呂看由布岳。中午寺社那段每段約 15 分，下雨路滑就坐計程車或只去一座；阿嬤累了也可以改坐觀光辻馬車（見「備案」）。',
+    eat:[['Siesta Organic Cafe','車站附近，有純素餐點；營業日要先確認','Siesta Organic Cafe Yufuin','有素'],
+      ['陽だまり食堂','由布院站旁約 3 分，農產品直賣所附設的家常定食','陽だまり食堂 由布院','要問'],
+      ['B-speak','由布院最有名的蛋糕捲，只在店頭賣','B-speak 由布院','甜點'],
+      ['晚上｜Evah Dining（博多站）','純素便當帶回飯店，最保險','Evah Dining 博多駅','素食'],
+      ['晚上｜博多魚藏（都飯店 2F）','筑紫口旁；有素食選項，問高湯和堅果','博多魚蔵 都ホテル博多','要問'],
+      ['晚上｜AMU 9–10F／KITTE 博多 9–10F','餐廳多，大家各點各的；阿嬤挑能做熱蔬菜料理的店','アミュプラザ博多 くうてん','要問'],
+      ['晚上｜THE MARKET F（君悅酒店）','有純素咖哩等餐點；在運河城旁，計程車約 10 分（估計），價格較高','グランドハイアット福岡 ザ マーケット エフ','有素']]},
+
+  {no:'D4', date:'12/18（五）', title:'分兩組：熊本穿和服／博多寺町、午睡、美術館', area:'熊本', lo:3.4, hi:12.9, split:true, items:[],
+    A:{name:'A 組（爸媽、小孩）', where:'熊本', area:'熊本', lo:3.4, hi:12.9, items:[
+      {t:'08:15', x:'飯店出發，走到博多站', m:'走路', d:15, dt:'約 15 分'},
+      {t:'08:45', x:'新幹線博多 → 熊本', n:'08:45–09:00 之間的班次、指定席還沒訂；四人來回約 ¥35,040', f:'todo', m:'新幹線', d:38, dt:'約 33–40 分'},
+      {m:'市電', d:25, dt:'約 20–30 分（含等車）', x:'熊本站 → 城彩苑（市電或計程車）'},
+      {t:'10:15', x:'WA Collection 城彩苑店，四人換和服', n:'約 ¥18,700；四人髮型加著裝可能超過 60 分，先問。電話 096-245-7379', f:'todo'},
+      {t:'11:15', x:'午餐', n:'先選能確認堅果過敏的店、避免排隊；問清楚能不能穿和服用餐，怕弄髒就調整順序'},
+      {t:'12:00', x:'熊本城、城彩苑，穿和服拍照', n:'天守閣登頂看體力'},
+      {m:'市電', d:38, dt:'約 30–45 分', x:'熊本城 → 水前寺（市電或計程車）', n:'冬天先保暖'},
+      {t:'14:00', x:'水前寺成趣園拍照、散步', n:'時間不夠就縮短，不影響還衣服'},
+      {t:'15:00', x:'水前寺店還和服', n:'跨店歸還每人約 +¥330；先問原本的衣服、鞋子、包包能不能轉送到水前寺店。電話 096-362-6439；一般 17:00 前還', f:'todo'},
+      {m:'市電', d:45, dt:'約 40–50 分（含等車）', x:'水前寺 → 熊本站（市電＋JR 或計程車）'},
+      {t:'16:30', x:'新幹線熊本 → 博多', n:'16:30–17:00 之間的班次，留 15–20 分候車', m:'新幹線', d:38, dt:'約 33–40 分'},
+      {t:'17:10', x:'到博多，A 組自己吃晚餐', n:'不跟 B 組會合；餐廳待定，點餐前給店家看過敏小卡'}],
+      meal:'午餐、晚餐都自己選；城彩苑「桜の小路」有 23 家熊本小吃，いきなり団子小孩會喜歡。', tip:'和服裡面穿發熱衣、厚襪，貼暖暖包；換衣服延誤或市電塞車，就縮短水前寺或改坐計程車，不要一路趕。'},
+    B:{name:'B 組（阿嬤、姑姑）', where:'博多', area:'福岡', lo:5.8, hi:12.6, plans:[
+      {key:'a', name:'午休版：地鐵為主，中午回飯店睡午覺', items:[
+      {t:'07:45', x:'飯店早餐、梳洗'},
+      {m:'走路', d:15, dt:'約 15 分', x:'08:45 飯店 → 博多站', n:'買地鐵一日券：大人 ¥640'},
+      {t:'09:00', x:'地鐵空港線博多 → 祇園（1 站，往姪浜方向）', m:'地鐵', d:10, dt:'約 10 分（含候車）'},
+      {m:'走路', d:10, x:'祇園站 → 博多千年門'},
+      {t:'09:20', x:'博多千年門 → 承天寺', n:'千年門的門扉用的是太宰府天滿宮送的千年樟木；承天寺 09:30–09:50，有烏龍麵、蕎麥麵、饅頭發祥碑'},
+      {m:'走路', d:10, x:'承天寺 → 聖福寺'},
+      {t:'10:00', x:'聖福寺（可省）', n:'榮西開的日本第一座禪寺；想多留櫛田神社就先省這裡'},
+      {m:'走路', d:10, x:'聖福寺 → 東長寺'},
+      {t:'10:25', x:'東長寺：福岡大佛、五重塔', n:'大佛高約 16 公尺；大佛殿開到 16:45'},
+      {m:'走路', d:10, x:'東長寺 → 櫛田神社'},
+      {t:'11:00', x:'櫛田神社、飾り山笠（短停）', n:'最晚 11:05 離開；落後的話直接坐車去餐廳'},
+      {m:'地鐵', d:16, dt:'約 16 分（含走路、候車）', x:'櫛田神社前站 → 七隈線往橋本 → 藥院站'},
+      {m:'走路', d:9, x:'藥院站 → Rota Cafe'},
+      {t:'11:30', x:'午餐：Rota Cafe（全植物性）', n:'電話 092-738-1414 訂 2 人；中央區平尾 1-3-25。大豆唐揚玄米碗附味噌湯約 ¥1,430', f:'todo'},
+      {m:'地鐵', d:35, dt:'約 35 分', x:'12:30 藥院 → 七隈線 → 博多 → 走回飯店', n:'累了直接坐計程車回飯店'},
+      {t:'13:05', x:'阿嬤午睡；姑姑自由活動', n:'午睡一定要，14:20 起床。姑姑可去博多站，或藥院 HIGHTIDE STORE／B・B・B POTTERS 二選一'},
+      {m:'走路', d:15, x:'14:30 飯店 → 博多站'},
+      {m:'地鐵', d:15, dt:'約 15 分（含候車）', x:'14:45 空港線博多 → 大濠公園（直達）', n:'一日券可以用'},
+      {t:'15:00', x:'大濠公園：沿湖東岸散步到美術館', n:'環湖約 2 公里的大公園，湖邊平路好走；從車站沿東岸走到南端的美術館約 15–20 分（估計），累了在湖邊長椅坐一下', m:'走路', d:18, dt:'約 15–20 分（估計）'},
+      {t:'15:20', x:'福岡市美術館', n:'1 樓東光院佛教美術室（藥師如來）、2 樓吉田博版畫水彩展（到 12/20）；9:30–17:30、最晚 17:00 入館；館藏展 ¥200'},
+      {m:'走路', d:15, dt:'約 15 分', x:'16:30 美術館 → 福岡市科學館', n:'累了改坐計程車'},
+      {t:'16:55', x:'Pingu 展（科學館 3 樓）', n:'姑姑優先；9:30–18:00、17:30 停止入場；一般 ¥1,800，現場不賣，先上網買。阿嬤累了在附近室內坐著等，17:40 會合', f:'todo'},
+      {m:'計程車', d:25, dt:'約 25 分（含等車）', x:'17:40 科學館 → すずな'},
+      {t:'18:30', x:'晚餐：精進料理すずな 八道懷石', n:'TableCheck 訂 2 人桌席；整間精進料理、連高湯都是植物性；每人約 ¥9,000；大手門 3-7-19', f:'todo'},
+      {m:'地鐵', d:45, dt:'約 45 分', x:'20:30 すずな → 大濠公園站 → 博多 → 飯店', n:'累了直接坐計程車'}],
+        meal:'午餐 Rota Cafe 全植物性熱食；晚餐すずな精進懷石。Rota 客滿的備案：博多站 Evah Dining 素食便當帶回飯店加熱。', tip:'早上的寺都在 1 公里內，走一段就坐一下；午睡不能壓縮，上午累了就省聖福寺。',
+        eve:'兩組今天分開吃晚餐：B 組 18:30 在すずな，A 組回博多自己吃。大約 21:15 大家都回到飯店。'}],
+      compare:[]},
+    meal:'', tip:'',
+    eat:[['A 組｜城彩苑「桜の小路」','23 家熊本小吃和伴手禮，用餐 11:00–18:00','桜の馬場 城彩苑 桜の小路',''],
+      ['B 組｜Rota Cafe Fukuoka','全店不用肉、魚、蛋奶；11:00–17:00，週日和國定假日休','Rota Cafe Fukuoka','素食'],
+      ['B 組｜精進料理すずな','整間精進料理、高湯也是植物性；TableCheck 訂位','精進料理すずな 福岡','素食'],
+      ['B 組備案｜Evah Dining（博多站）','純素便當買回飯店加熱，最能保住午睡','Evah Dining 博多駅','素食'],
+      ['B 組備案｜THE MARKET F（君悅）','櫛田神社走約 5–8 分；有純素主餐，價格較高','グランドハイアット福岡 ザ マーケット エフ','有素'],
+      ['B 組備案｜Vegan Ramen YADOKARI','藥院附近的全素拉麵','Vegan Ramen YADOKARI 福岡','素食']]},
+
+  {no:'D5', date:'12/19（六）', title:'太宰府一日遊：天滿宮、天開稻荷、分組、自然庵晚餐', area:'福岡', lo:5.8, hi:12.6, items:[
+    {t:'07:30', x:'早餐'},
+    {t:'08:15', x:'飯店出發去太宰府（兩種方式都可以）', n:'【A 電車】走到博多站（約 11–15 分）→ 地鐵七隈線到藥院（約 6 分、¥210）→ 西鐵天神大牟田線到西鐵二日市，換太宰府線到太宰府（¥420）；全程約 50–60 分，刷 IC 卡，小孩半價。也可以空港線到天神，走約 7 分到西鐵福岡（天神）站，天神 → 太宰府 ¥480。【B 巴士】博多巴士總站 1 樓 11 號乘車處坐太宰府ライナーバス「旅人」，約 40–45 分，只收 IC 卡或信用卡；一人一座，坐滿要等下一班，週六排隊和塞車的風險比較高', m:'電車或巴士', d:55, dt:'約 50–60 分'},
+    {t:'09:15', x:'到太宰府站，先在寺田屋買「一粒うめ」', n:'個別包裝的梅干，參拜後把種子放進本殿旁的「梅の種」納め所（只放種子）。阿嬤吃前看成分，有些梅干有柴魚'},
+    {t:'09:25', x:'表參道慢慢走到天滿宮', n:'經過隈研吾設計的 Starbucks（約 2000 根檜木組成的木格子，拍外觀就好）、第二座鳥居；參道約 400 公尺', m:'走路', d:15, dt:'約 15 分（含拍照）'},
+    {t:'09:45', x:'全家參拜太宰府天滿宮（90 分）', n:'順序：御神牛（摸頭會變聰明）→ 心字池三座紅色太鼓橋（過去、現在、未來）→ 志賀社 → 樓門 → 本殿（2026 年 5 月整修完成）→ 飛梅、大樟樹 → 授與所買御守、御朱印（天開稻荷社的御朱印也在這裡領）→ 本殿後方的夫婦楠、茶屋街'},
+    {t:'11:15', x:'簡單午餐（45 分，待確認）', n:'阿嬤要熱食、昆布高湯。候選：山菜 日和・お茶々（太宰府站走約 1 分的古民家，山菜和蔬菜御膳，先預約並問高湯）、お食事処 かさの家（參道老舖，有季節餐點）。都不行就分開吃，阿嬤帶安全的熱食', f:'todo'},
+    {t:'12:00', x:'參道逛街、吃點心（40 分）', n:'看下面「逛街清單」；阿嬤可以在茅乃舎內用區或お石茶屋坐著休息'},
+    {t:'12:40', x:'去天開稻荷社（兩種走法）', n:'【A 坐巴士】宮前巴士站坐まほろば號到菅谷，從上面往下走，少爬坡；之前查的候選班次是 12:54，12/19 有沒有開要再查。【B 走路】從本殿後方茶屋街往上走，有階梯和坡路，約 5–10 分（估計）', m:'巴士或走路', d:15, dt:'約 10–15 分（估計）'},
+    {t:'13:00', x:'天開稻荷社、奧之院', n:'九州最古老的稻荷社，6:30–19:00。奧之院在社殿後面的石室，路窄又陡，阿嬤看體力在下面等；社殿左側有御神水'},
+    {m:'走路', d:15, dt:'約 15 分（估計）', x:'13:45 下山回天滿宮境內', n:'下坡慢慢走'},
+    {t:'14:00', w:'A 組', x:'だざいふ遊園地（90 分）', n:'就在天滿宮旁邊；小火車、旋轉木馬，可以摸山羊和兔子。入園大人約 ¥700、小孩約 ¥500，遊樂設施另外買票；12 月週六營業時間出發前看官網'},
+    {t:'14:00', w:'B 組', x:'坐計程車去觀世音寺・戒壇院（90 分）', n:'約 10 分（估計），去回最好先約車。寶藏 9:00–17:00（16:30 停止入館），大人 ¥600：一排 5 公尺高的重要文化財觀音像，可以近距離看。旁邊是日本三戒壇之一的戒壇院'},
+    {t:'15:45', x:'兩組回參道', n:'A 組走路約 15 分；B 組坐計程車'},
+    {t:'16:00', x:'參道最後採買、集合（15 分）'},
+    {m:'走路', d:10, dt:'約 10 分（估計）', x:'16:15 參道 → 自然庵（天滿宮後面）', n:'先在庭園拍照'},
+    {t:'16:30', x:'晚餐：梅の花 太宰府別荘 自然庵（先假設 16:30）', n:'豆腐湯葉懷石，庭園包廂；晚餐 16:30 開始，座位約 120 分。阿嬤點菜食懷石（約 ¥5,800–6,000，要預約，16:30–19:00 點餐）。小孩堅果過敏、兒童餐、能不能熱食要先打 092-928-7787 問', f:'todo'},
+    {t:'18:30', x:'回博多', n:'電車或旅人巴士都可以，約 20:00 前到；還有力氣的話到博多站 Ming（開到 21:00）補買伴手禮', m:'電車或巴士', d:60, dt:'約 60–75 分'}],
+    meal:'午餐待確認（山菜 日和・お茶々 或 かさの家，先問高湯）；晚餐自然庵菜食懷石。參道點心：梅ヶ枝餅是紅豆餡麻糬，阿嬤可以吃。', tip:'柳川已取消。tenki.jp 說下午可能轉雨（Weathernews 說多雲），天開稻荷社階梯濕滑要小心，下雨時遊園地縮短、觀世音寺寶藏在室內。B 組計程車去回都先約好；12/19 日落約 17:12（估計）。',
+    eat:[['山菜 日和・お茶々','太宰府站走約 1 分的古民家，山菜和蔬菜御膳；先預約、問高湯','山菜 日和・お茶々 太宰府','要問'],
+      ['お食事処 かさの家','參道老舖，梅ヶ枝餅和季節餐點；抹茶套餐附梅ヶ枝餅','かさの家 太宰府','要問'],
+      ['梅の花 太宰府別荘 自然庵','晚餐 16:30–21:00，菜食懷石要預約；092-928-7787','梅の花 太宰府別荘 自然庵','素食'],
+      ['お石茶屋','本殿北側最裡面的百年茶屋，抹茶加現烤梅ヶ枝餅；10:30–16:30','お石茶屋 太宰府','甜點']],
+    shop:[['寿庵 寺田屋','「一粒うめ」、自家醃的飛梅漬；9:00–17:30','寿庵 寺田屋 太宰府',''],
+      ['茶房 きくち','梅ヶ枝餅名店，十勝紅豆自家餡；10:00–17:00','茶房きくち 太宰府','甜點'],
+      ['茅乃舎 太宰府天滿宮參道店','有內用座位、看得到庭園，有店舖限定的梅口味湯包；招牌高湯包有柴魚，買給阿嬤的要看成分','茅乃舎 太宰府天満宮参道店','要問'],
+      ['BEAMS JAPAN 太宰府','九州第一家，MOONSTAR 橡膠達摩、久留米絣巾著托特包、限定 logo 托特包','BEAMS JAPAN 太宰府',''],
+      ['創作ちりめん布遊舎','京都縮緬布小物，太宰府限定がま口約 ¥880','創作ちりめん布遊舎 太宰府店',''],
+      ['茶和々 太宰府店','八女抹茶飲品和抹茶粉；9:30–17:30','茶和々 太宰府','素食'],
+      ['梅園菓子処','太宰府站旁老舖，うその餅附小木鳥人偶','梅園菓子処 太宰府','甜點'],
+      ['寺子屋本舗','現烤仙貝；阿嬤挑原味，明太子口味不行','寺子屋本舗 太宰府','要問']]},
+
+  {no:'D6', date:'12/20（日）', title:'退房，中午飛回台北', area:'福岡', lo:5.8, hi:12.6, items:[
+    {t:'07:00', x:'早餐', n:'建議用飯店小廚房把剩下的食材煮掉。想出門吃：DACOMECCA（博多站走約 3 分，7:00 開，阿嬤挑沒有肉的麵包），或博多站 Mister Donut（5:00 開）'},
+    {t:'08:00', x:'最後檢查行李、房間', n:'明太子從冰箱拿出來放托運；急救藥、阿嬤的熱點心放隨身'},
+    {t:'08:30', x:'退房（建議時間）', n:'退房最晚 10:00；8:30 走可以在起飛前約 3 小時到機場，星期日留足時間'},
+    {t:'08:35', x:'去機場國際線（建議坐計程車）', n:'【建議】前一天請飯店約大型計程車，或叫 2–3 台一般計程車，約 15–20 分（估計），不用拖大行李上公車。【備案】走到筑紫口（約 11 分）坐直達巴士，約 20–25 分、大人 ¥400，只收 IC 卡或感應信用卡，車上沒有大行李架；週日班次先查西鐵時刻表', m:'計程車', d:20, dt:'約 15–20 分（估計）'},
+    {t:'09:00', x:'到國際線，兩組一起報到、托運', n:'Alaska 開票的那組可能要走櫃台'},
+    {t:'10:00', x:'安檢、出境，逛免稅店', n:'阿嬤午餐會比較晚，先吃帶的熱點心；提早到登機口'},
+    {t:'12:10', x:'星宇 JX843 → 13:50 桃園（台灣時間）', m:'飛機', d:160, dt:'2 小時 40 分'},
+    {t:'14:45', x:'包車司機接機回後壁', n:'LINE 跟司機確認，依實際通關時間通知', f:'todo'}],
+    meal:'早餐用飯店小廚房最簡單。最後採買放在 D5 晚上：博多站 Ming 開到 21:00、筑紫口 SUGI 藥局 24 小時。', tip:'Ming、百貨大多 9–10 點才開，早上來不及逛；日幣最後在機場花完。',
+    eat:[['飯店小廚房','把剩下的食材煮掉當早餐','',''],
+      ['DACOMECCA','博多站走約 3 分，7:00 開的人氣麵包店；阿嬤挑沒有肉的','ダコメッカ 博多','要問'],
+      ['Mister Donut 博多站','5:00 就開，甜甜圈配咖啡','ミスタードーナツ 博多ステーション','甜點'],
+      ['SUGI 藥局（筑紫口）','24 小時、可退稅；最後漏買的藥妝','スギ薬局 博多駅筑紫口','']]}
+];
+const FC_AT = '12/6 傍晚抓取';
+const FC_URL = 'https://claude.ai/artifact/CuexF6ew3PSkwNqmmdUUnB';
+const FC = {
+  D1:[['博多（晚上）',['晴時多雲',13,8,40],['多雲',11,6,40]]],
+  D2:[['博多（早上）',['多雲時晴',13,7,40],['多雲偶雨',12,5,60]],['由布院',['晴後多雲',12,1,40],['多雲偶雨',11,1,60]]],
+  D3:[['由布院',['多雲時有雨',14,6,80],['多雲偶雨',13,3,50]],['博多（晚上）',['多雲後晴',14,8,40],['多雲',13,7,30]]],
+  D4A:[['熊本',['多雲時晴',14,6,40],['多雲',13,7,30]]],
+  D4B:[['博多',['多雲時晴',14,8,40],['多雲',12,7,30]]],
+  D5:[['太宰府',['多雲後雨',14,7,80],['多雲',12,4,30]]],
+  D6:[['博多',null,['多雲時晴',12,5,20]]]
+};
+const LISTS = [
+  {id:'pre', title:'出發前要辦（依急迫順序）', items:[
+    '12/8 前：二本之葦束書面確認阿嬤蛋奶素與昆布高湯、小孩堅果、12/16 17:00 接送地點、12/17 06:40 計程車與 07:45 回程、10:40 接駁（12/8 是免費取消期限）',
+    '打給神樂 0977-75-9570：12/16 11:50 6 人、素食與昆布高湯、堅果',
+    'D3 午餐：Siesta Organic Cafe／陽だまり食堂確認營業與素食（山椒郎週四公休）',
+    '熊本四人和服＋水前寺店還衣、衣物轉送；新幹線來回指定席',
+    '網路買 Pingu 展門票（12/18，現場不賣；姑姑優先）',
+    'Rota Cafe 12/18 11:30 2 人（092-738-1414）',
+    'TableCheck 訂すずな 12/18 18:30 2 人',
+    '自然庵 12/19 16:30 6 人：庭園包廂、菜食懷石、兒童餐、堅果（092-928-7787）',
+    'D5 午餐：山菜 日和・お茶々 或 かさの家，問熱食和昆布高湯',
+    '查 12/19 まほろば號 宮前 → 菅谷班次、遊園地營業時間',
+    '星宇兩段蛋奶素特別餐（VLML）、兩組行李額度與座位',
+    '約福岡機場來回大型計程車、D5 觀世音寺來回計程車',
+    'Dream Inn 跨日寄放、12/17 晚上入住與領行李書面確認',
+    '台灣包車 LINE 確認：時間、6 人、行李',
+    'Visit Japan Web 6 人、網卡、IC 卡、日幣現金',
+    '印日文飲食卡（頁面下方），填好小孩的實際過敏原']},
+  {id:'bag', title:'行李', items:['護照','發熱衣、毛衣、厚外套','毛帽、手套、圍巾（由布院清晨約 0 度）','暖暖包（穿和服的人多帶）','折傘','小孩的過敏急救藥（醫師處方，隨身帶）','小孩和阿嬤的安全備用食物','常備藥','充電器、行動電源（插頭和台灣一樣）','由布院過夜小包（大行李留在博多）']},
+  {id:'gift', title:'伴手禮（同事推薦）', items:['如水庵 筑紫麻糬（博多站 Ming，9:00–21:00，常溫可放約 20 天）','西通り布丁（也在 Ming；要冷藏，在日本吃完）','明太子（ふくや／やまや／椒房庵）：最後一晚再買，冰在飯店冰箱，回程放托運']}
+];
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SHORT = ['抵達福岡、早點休息', '巴士去由布院', '晨霧、寺社、回博多', '熊本和服／博多午休', '太宰府一日遊', '回台北'];
+
+/* countdown */
+const target = new Date('2026-12-15T14:45:00+08:00').getTime();
+const pad = (n) => String(n).padStart(2, '0');
+const tick = () => {
+  let ms = Math.max(0, target - Date.now());
+  const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+  const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+  const m = Math.floor(ms / 6e4); ms -= m * 6e4;
+  document.getElementById('cd-d').textContent = d;
+  document.getElementById('cd-h').textContent = pad(h);
+  document.getElementById('cd-m').textContent = pad(m);
+  document.getElementById('cd-s').textContent = pad(Math.floor(ms / 1e3));
+  if (target <= Date.now()) document.getElementById('cd-label').textContent = '旅途中，玩得開心！';
+};
+tick();
+setInterval(tick, 1000);
+
+/* days */
+const fmt = (n) => n >= 60 ? Math.floor(n / 60) + ' 小時' + (n % 60 ? ' ' + (n % 60) + ' 分' : '') : n + ' 分';
+const durTxt = (it) => it.dt || (it.d ? '約 ' + fmt(it.d) : '');
+const picker = document.getElementById('picker'), dayEl = document.getElementById('day');
+picker.innerHTML = DAYS.map((d, i) => '<button type="button" class="pick" data-i="' + i + '" aria-pressed="false"><b>' + esc(d.no) + '</b>' + esc(d.date) + '<span>' + esc(SHORT[i]) + '</span></button>').join('');
+const GROUND = [[[128,0,'#cfe4d6']], [[106,0,'#a9d1b6'],[132,12,'#9aa39e']], [[128,0,'#bfe0ea']], [[120,0,'#cfe4d6']], [[92,12,'#cfe4d6'],[104,0,'#bfe0ea']], [[146,0,'#cfe4d6']]];
+let cur = 0;
+const rowHTML = (it) => {
+  const who = it.w ? '<span class="who' + (it.w === 'B 組' ? ' b' : '') + '">' + esc(it.w) + '</span>' : '';
+  if (!it.t) return '<li class="mv"><span class="mode">' + esc(it.m) + '</span><span>' + who + '<span class="dur">' + esc(durTxt(it)) + '</span>　' + esc(it.x) + (it.n ? '<span class="note">' + esc(it.n) + '</span>' : '') + '</span></li>';
+  const flag = it.f === 'todo' ? '<span class="flag">還沒訂</span>' : (it.f === 'ok' ? '<span class="flag ok">已訂</span>' : '');
+  const ride = it.m ? '<br><span class="ride">' + esc(it.m) + (durTxt(it) ? ' ' + esc(durTxt(it)) : '') + '</span>' : '';
+  return '<li><span class="tm">' + esc(it.t) + '</span><span><span class="what">' + who + esc(it.x) + flag + '</span>' + ride + (it.n ? '<span class="note">' + esc(it.n) + '</span>' : '') + '</span></li>';
+};
+const rideSum = (items) => items.filter((it) => it.d && it.m !== '飛機' && it.m !== '船').reduce((a, it) => a + it.d, 0);
+const fcLine = (src, f) => f ? '<li><b>' + src + '</b>' + esc(f[0]) + '　' + f[2] + '°～' + f[1] + '°　降雨 ' + f[3] + '%</li>' : '<li><b>' + src + '</b>預報還沒到這天</li>';
+const fcBox = (key, area, lo, hi) => {
+  const rows = FC[key] || [];
+  const maxRain = Math.max(0, ...rows.flatMap((r) => [r[1] ? r[1][3] : 0, r[2] ? r[2][3] : 0]));
+  const rain = maxRain >= 50 ? '可能下雨，帶傘' : (maxRain <= 20 ? '應該不會下雨' : '帶一把折傘');
+  return '<div class="box fc"><h4>天氣預報（' + FC_AT + '）</h4>' + (rows.length ? '<p class="fcrain">' + rain + '</p>' : '') +
+    rows.map((r) => '<p class="fcspot">' + esc(r[0]) + '</p><ul class="fcl">' + fcLine('tenki.jp', r[1]) + fcLine('Weathernews', r[2]) + '</ul>').join('') +
+    '<p class="fcnorm">往年 12 月平均（' + esc(area) + '）' + lo + '°～' + hi + '°。還有 9 天以上，預報每天會變。</p>' +
+    '<a class="fclink" href="' + FC_URL + '" target="_blank" rel="noopener noreferrer">看每天更新的預報 ↗</a></div>';
+};
+const boxes = (area, lo, hi, meal, mealTitle, tip, key) => fcBox(key, area, lo, hi) +
+  '<div class="box"><h4>' + esc(mealTitle) + '</h4><p>' + esc(meal) + '</p></div>' +
+  '<div class="box"><h4>提醒</h4><p>' + esc(tip) + '</p></div>';
+const TAGC = {'素食':'veg', '有素':'veg2', '要問':'ask', '甜點':'sweet'};
+const TAGT = {'素食':'素食可吃', '有素':'有素食餐點', '要問':'阿嬤要先問', '甜點':'甜點'};
+const eatBox = (list) => !list || !list.length ? '' : '<div class="box eat"><h4>推薦餐廳</h4><p class="eatnote">小孩堅果過敏：點餐前先給店家看過敏小卡。日式麵類的湯和沾醬多半有柴魚，阿嬤要先問。</p><ul class="eatlist">' +
+  list.map((e) => {
+    const tag = e[3] ? '<span class="etag ' + TAGC[e[3]] + '">' + esc(TAGT[e[3]]) + '</span>' : '';
+    const name = e[2] ? '<a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(e[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(e[0]) + ' ↗</a>' : '<b>' + esc(e[0]) + '</b>';
+    return '<li>' + name + tag + '<span>' + esc(e[1]) + '</span></li>';
+  }).join('') + '</ul></div>';
+const shopBox = (list) => !list || !list.length ? '' : '<div class="box eat"><h4>逛街清單</h4><p class="eatnote">參道上的店大多 9:00–10:00 開、17:00–18:00 關；營業時間出發前再確認。</p><ul class="eatlist">' +
+  list.map((e) => {
+    const tag = e[3] ? '<span class="etag ' + TAGC[e[3]] + '">' + esc(TAGT[e[3]]) + '</span>' : '';
+    const name = e[2] ? '<a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(e[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(e[0]) + ' ↗</a>' : '<b>' + esc(e[0]) + '</b>';
+    return '<li>' + name + tag + '<span>' + esc(e[1]) + '</span></li>';
+  }).join('') + '</ul></div>';
+const SPLIT_KEY = 'fukuoka-2026-d4';
+let split = {grp: 'A', plan: 'a'};
+try { Object.assign(split, JSON.parse(localStorage.getItem(SPLIT_KEY) || '{}')); } catch (e) {}
+const saveSplit = () => { try { localStorage.setItem(SPLIT_KEY, JSON.stringify(split)); } catch (e) {} };
+const splitBody = (d) => {
+  const A = d.A, B = d.B, P = B.plans.find((p) => p.key === split.plan) || B.plans[0];
+  const seg = (attr, val, cur, label, sub) => '<button type="button" class="seg" data-' + attr + '="' + val + '" aria-pressed="' + (val === cur) + '"><b>' + esc(label) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</button>';
+  const cmp = '<table class="cmp"><thead><tr><th></th>' + B.plans.map((p) => '<th' + (p.key === P.key ? ' class="on"' : '') + '>' + esc(p.name.split('：')[0]) + '</th>').join('') + '</tr></thead><tbody>' +
+    B.compare.map((r) => '<tr><th>' + esc(r[0]) + '</th>' + r.slice(1).map((c, k) => '<td' + (B.plans[k].key === P.key ? ' class="on"' : '') + '>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+  const colA = '<section class="col colA"><h4 class="colh a">' + esc(A.name) + '・' + esc(A.where) + '</h4><span class="total">坐車走路共約 ' + fmt(rideSum(A.items)) + '</span>' +
+    '<ol class="sched">' + A.items.map(rowHTML).join('') + '</ol><div class="side">' + boxes(A.area, A.lo, A.hi, A.meal, 'A 組吃什麼', A.tip, 'D4A') + '</div></section>';
+  const colB = '<section class="col colB"><h4 class="colh b">' + esc(B.name) + '・' + esc(B.where) + '</h4>' +
+    (B.plans.length > 1 ? '<p class="segq">B 組今天走哪個方案？當天看體力決定</p><div class="segs">' + B.plans.map((p) => seg('plan', p.key, P.key, p.name.split('：')[0], p.name.split('：')[1])).join('') + '</div>' + cmp : '<p class="segq">' + esc(P.name) + '</p>') +
+    '<span class="total">坐車走路共約 ' + fmt(rideSum(P.items)) + '</span>' +
+    '<ol class="sched">' + P.items.map(rowHTML).join('') + '</ol><div class="side">' + boxes(B.area, B.lo, B.hi, P.meal, '阿嬤可以吃', P.tip, 'D4B') + '</div></section>';
+  return '<div class="day-body split"><div class="day-head"><span class="day-no">' + esc(d.no) + '</span><span class="day-date">' + esc(d.date) + '</span><h3 class="day-title">' + esc(d.title) + '</h3></div>' +
+    '<div class="grpbar"><p class="segq">你是哪一組？點一下只看那一組</p><div class="segs">' + seg('grp', 'A', split.grp, 'A 組・熊本', '爸媽、小孩') + seg('grp', 'B', split.grp, 'B 組・博多', '阿嬤、姑姑') + '</div></div>' +
+    '<div class="cols" data-grp="' + esc(split.grp) + '">' + colA + colB + '</div>' +
+    '<div class="box eve"><h4>晚上</h4><p>' + esc(P.eve) + '</p></div>' + eatBox(d.eat) + '</div>';
+};
+const renderDay = () => {
+  const d = DAYS[cur];
+  const base = (GROUND[cur] || []).map((g) => '<rect x="-400" y="' + g[0] + '" width="1120" height="' + (g[1] || 160 - g[0]) + '" fill="' + g[2] + '"/>').join('');
+  let body;
+  if (d.split) body = splitBody(d);
+  else {
+    const total = rideSum(d.items);
+    const totTxt = total ? '今天坐車走路共約 ' + fmt(total) + (d.items.some((it) => it.m === '飛機') ? '（不含飛機）' : (d.items.some((it) => it.m === '船') ? '（不含坐船）' : '')) : '';
+    body = '<div class="day-body"><div class="day-head"><span class="day-no">' + esc(d.no) + '</span><span class="day-date">' + esc(d.date) + '</span><h3 class="day-title">' + esc(d.title) + '</h3>' + (totTxt ? '<span class="total">' + esc(totTxt) + '</span>' : '') + '</div>' +
+      '<ol class="sched">' + d.items.map(rowHTML).join('') + '</ol>' +
+      '<div class="side">' + boxes(d.area, d.lo, d.hi, d.meal, '阿嬤可以吃', d.tip, d.no) + '</div>' + eatBox(d.eat) + shopBox(d.shop) + '</div>';
+  }
+  dayEl.innerHTML = '<div class="vig"><svg viewBox="-200 0 720 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + base + '<use href="#v-d' + (cur + 1) + '" x="0" y="0" width="320" height="160"/></svg></div>' + body +
+    '<div class="daynav"><button type="button" class="big" id="prev"' + (cur === 0 ? ' disabled' : '') + '>‹ 前一天</button><button type="button" class="big" id="next"' + (cur === DAYS.length - 1 ? ' disabled' : '') + '>後一天 ›</button></div>';
+  picker.querySelectorAll('.pick').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.i) === cur)));
+};
+const go = (i, scroll) => { cur = Math.max(0, Math.min(DAYS.length - 1, i)); renderDay(); if (scroll) document.getElementById('days').scrollIntoView({behavior: 'smooth'}); };
+picker.addEventListener('click', (e) => { const b = e.target.closest('.pick'); if (b) go(Number(b.dataset.i), false); });
+dayEl.addEventListener('click', (e) => {
+  if (e.target.id === 'prev') return go(cur - 1, true);
+  if (e.target.id === 'next') return go(cur + 1, true);
+  const sb = e.target.closest('.seg');
+  if (!sb) return;
+  if (sb.dataset.grp) split.grp = sb.dataset.grp;
+  if (sb.dataset.plan) { split.plan = sb.dataset.plan; split.grp = 'B'; }
+  saveSplit(); renderDay();
+  const tgt = sb.dataset.plan ? dayEl.querySelector('.colB') : dayEl.querySelector('.cols');
+  if (tgt && sb.dataset.grp) tgt.scrollIntoView({block: 'nearest'});
+});
+const start = new Date('2026-12-15T00:00:00+09:00');
+const idx = Math.floor((Date.now() - start) / 864e5);
+go(idx >= 0 && idx < DAYS.length ? idx : 0, false);
+
+/* map */
+const COAST = [[130.96,33.95],[131.05,33.85],[131.0,33.73],[131.18,33.6],[131.4,33.57],[131.65,33.67],[131.75,33.55],[131.68,33.38],[131.5,33.28],[131.6,33.25],[131.85,33.25],[131.95,33.05],[131.88,32.9],[131.75,32.6],[131.65,32.42],[131.5,32.1],[131.45,31.9],[131.4,31.55],[131.35,31.35],[131.1,31.45],[130.95,31.2],[130.68,31.0],[130.75,31.35],[130.68,31.6],[130.55,31.55],[130.6,31.2],[130.25,31.25],[130.2,31.6],[130.17,31.95],[130.35,32.2],[130.55,32.5],[130.6,32.7],[130.55,32.88],[130.45,33.0],[130.4,33.15],[130.3,33.18],[130.15,33.1],[130.05,32.88],[130.35,32.8],[130.38,32.68],[130.2,32.6],[130.15,32.75],[129.87,32.73],[129.75,32.58],[129.65,32.95],[129.7,33.15],[129.55,33.3],[129.85,33.4],[130.0,33.48],[130.2,33.6],[130.33,33.6],[130.4,33.6],[130.45,33.62],[130.52,33.7],[130.55,33.83],[130.7,33.92],[130.85,33.9]];
+const PTS = {hakata:[130.42,33.59], dazaifu:[130.535,33.52], yanagawa:[130.405,33.163], kumamoto:[130.706,32.806], yufuin:[131.368,33.265], kurume:[130.52,33.32], hita:[130.94,33.32], futsu:[130.52,33.495], sw:[129.62,33.02]};
+const MARKS = [['hakata','博多・機場','l'],['dazaifu','太宰府','r'],['kumamoto','熊本','r'],['yufuin','由布院・金鱗湖','t']];
+const STNS = [['kurume','久留米'],['hita','日田']];
+const ROUTES = [
+  {d:'D1', c:'#b8902f', dash:'6 6', p:['sw','hakata']},
+  {d:'D2', c:'#2f6a50', p:['hakata','kurume','hita','yufuin']},
+  {d:'D3', c:'#2f6a50', dash:'2 7', p:['yufuin','hita','kurume','hakata']},
+  {d:'D4', c:'#3a6fb0', p:['hakata','kurume','kumamoto']},
+  {d:'D5', c:'#8b4f9e', p:['hakata','futsu','dazaifu']},
+  {d:'D6', c:'#b8902f', dash:'6 6', p:['hakata','sw']}
+];
+const DAYHI = {D1:['hakata'], D2:['hakata','yufuin'], D3:['yufuin','hakata'], D4:['hakata','kumamoto'], D5:['hakata','dazaifu'], D6:['hakata']};
+const NOTE = {all:'六天的移動路線', D1:'D1 飛抵福岡，住博多', D2:'D2 坐高速巴士經日田到由布院', D3:'D3 由布院之森回博多', D4:'D4 A 組新幹線去熊本；B 組留在博多', D5:'D5 電車或巴士到太宰府一日遊', D6:'D6 從福岡機場飛回桃園'};
+
+let mapDay = 'all';
+const msvg = document.getElementById('map-svg');
+const mapbar = document.getElementById('mapbar');
+mapbar.innerHTML = '<button type="button" class="chip" data-d="all" aria-pressed="true">全部</button>' + ROUTES.filter((r, i, a) => a.findIndex((q) => q.d === r.d) === i).map((r) => '<button type="button" class="chip" data-d="' + r.d + '" aria-pressed="false"><i style="background:' + r.c + '"></i>' + r.d + '</button>').join('');
+const drawMap = () => {
+  const W = msvg.clientWidth, H = msvg.clientHeight;
+  if (!W || !H) return;
+  const narrow = W < 560;
+  const [lon0, lon1, lat0, lat1] = narrow ? [130.12, 131.62, 32.66, 33.8] : [129.55, 131.85, 32.55, 33.98], k = Math.cos(33.3 * Math.PI / 180), kk = k;
+  const sx = (lon1 - lon0) * k, sy = lat1 - lat0;
+  const sc = Math.min(W / sx, H / sy) * 0.96;
+  const ox = (W - sx * sc) / 2, oy = (H - sy * sc) / 2;
+  const P = (ll) => [ox + (ll[0] - lon0) * k * sc, oy + (lat1 - ll[1]) * sc];
+  const pt = (key) => P(PTS[key]);
+  let out = '<path d="M' + COAST.map((c) => P(c).map((v) => v.toFixed(1)).join(' ')).join('L') + 'Z" fill="var(--land)" stroke="var(--coast)" stroke-width="2"/>';
+  const sea = (ll, t) => { const q = P(ll); out += '<text x="' + q[0].toFixed(0) + '" y="' + q[1].toFixed(0) + '" text-anchor="middle" fill="#3d6b80" font-size="16" style="stroke:var(--sea)">' + t + '</text>'; };
+  sea([129.95, 33.85], '玄界灘');
+  sea([130.25, 32.98], '有明海');
+  ROUTES.forEach((r) => {
+    const on = mapDay === 'all' || mapDay === r.d;
+    const d = r.p.map((key, i) => (i ? 'L' : 'M') + pt(key).map((v) => v.toFixed(1)).join(' ')).join('');
+    out += '<path d="' + d + '" fill="none" stroke="' + r.c + '" stroke-width="' + (mapDay === r.d ? 8 : 5) + '" stroke-linecap="round" stroke-linejoin="round"' + (r.dash ? ' stroke-dasharray="' + r.dash + '"' : '') + ' opacity="' + (on ? 0.95 : 0.12) + '"/>';
+  });
+  const swp = pt('sw');
+  out += '<text x="' + (swp[0] + 6).toFixed(0) + '" y="' + (swp[1] + 22).toFixed(0) + '" fill="#3d6b80" font-size="16" style="stroke:var(--sea)">往桃園</text>';
+  STNS.forEach(([key, name]) => {
+    const q = pt(key);
+    out += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="5" fill="#fff" stroke="#38463f" stroke-width="2"/>';
+    if (!narrow) out += '<text x="' + (q[0] + 9).toFixed(0) + '" y="' + (q[1] - 8).toFixed(0) + '" fill="#38463f" font-size="15">' + name + '</text>';
+  });
+  const hi = mapDay === 'all' ? null : DAYHI[mapDay];
+  MARKS.forEach(([key, name, side0]) => {
+    let side = side0;
+    const q = pt(key);
+    const lit = !hi || hi.indexOf(key) >= 0;
+    out += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (lit ? 11 : 7) + '" fill="' + (lit ? '#1f5c43' : '#fff') + '" stroke="#c9a24a" stroke-width="4"/>';
+    const fs = narrow ? 16 : 19;
+    let tx = q[0], ty = q[1] + 6, anchor = 'middle';
+    if (narrow && key === 'hakata') side = 't';
+    if (side === 'l') { tx = q[0] - 16; anchor = 'end'; }
+    if (side === 'r') { tx = q[0] + 16; anchor = 'start'; }
+    if (side === 't') ty = q[1] - 18;
+    if (key === 'dazaifu' && narrow) ty = q[1] + 24;
+    const label = narrow && key === 'yufuin' ? '由布院' : name;
+    out += '<text x="' + tx.toFixed(0) + '" y="' + ty.toFixed(0) + '" text-anchor="' + anchor + '" fill="#17201c" font-weight="700" font-size="' + fs + '" opacity="' + (lit ? 1 : 0.5) + '">' + label + '</text>';
+  });
+  out += '<text x="16" y="' + (H - 16) + '" fill="#17201c" font-size="' + (narrow ? 16 : 19) + '" font-weight="700">' + esc(NOTE[mapDay]) + '</text>';
+  msvg.innerHTML = out;
+};
+mapbar.addEventListener('click', (e) => {
+  const b = e.target.closest('.chip');
+  if (!b) return;
+  mapDay = b.dataset.d;
+  mapbar.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+  drawMap();
+});
+const mro = new ResizeObserver(drawMap);
+mro.observe(msvg);
+const PL = [
+  /* ---------- 飯店 ---------- */
+  {c:'hotel', a:'博多', n:'Dream Inn Hakata（含主樓）', p:'D1、D3–D6 住宿', d:'博多站筑紫口走路約 11 分。房間有小廚房、洗衣烘衣機；12/16–17 大行李寄放在這裡。', i:'下午 3 點後入住，早上 10 點前退房', q:'Hotel Dream Inn Hakata 博多駅南2-11-25'},
+  {c:'hotel', a:'由布院', n:'二本之葦束', p:'D2 住宿', d:'全館 13 棟獨棟小屋，8 個包租溫泉免費；晚餐懷石，阿嬤蛋奶素已確認。入住前、退房後都可以寄放行李。', i:'由布院站坐計程車約 7 分', q:'二本の葦束 由布院'},
+
+  /* ---------- 巴士站 ---------- */
+  {c:'bus', a:'機場', n:'福岡機場國際線 1 樓 6・7 號站牌', p:'D1 坐到博多站（巴士選項）', d:'直達博多站筑紫口的巴士，約 20–25 分。不收現金，刷 IC 卡或感應信用卡。', i:'大人 ¥400（IC ¥380）', q:'福岡空港 国際線 バスのりば'},
+  {c:'bus', a:'博多', n:'博多站筑紫口巴士站', p:'D6 去機場（巴士備案）', d:'在筑紫口這一側，離飯店最近；去機場國際線的直達巴士從這裡上車。', i:'約 20–25 分', q:'博多駅筑紫口 バス停'},
+  {c:'bus', a:'博多', n:'博多巴士總站（博多バスターミナル）', p:'D2 09:18 高速巴士、D5 旅人巴士', d:'在博多口那一側，飯店走過來約 15 分。1 樓有みどり MILK STAND，3 樓是高速巴士乘車處；D5 去太宰府的「旅人」在 1 樓 11 號乘車處。', i:'高速巴士ゆふいん號 大人 ¥3,250、小學生以下半價', q:'博多バスターミナル', l:[['高速巴士訂票（楽天）','https://travel.rakuten.co.jp/bus/agt/1972.html']]},
+  {c:'bus', a:'博多', n:'駅南二丁目 巴士站', p:'飯店最近的市區巴士站', d:'飯店旁邊的西鐵巴士站，往博多站方向可以搭；拖行李或下雨時比較方便。', q:'駅南二丁目 バス停 福岡'},
+  {c:'bus', a:'由布院', n:'由布院駅前巴士中心', p:'D2 11:17 到站', d:'高速巴士的終點，在由布院站正前方。旁邊就是觀光案內所和計程車招呼站。', q:'由布院駅前バスセンター'},
+
+  /* ---------- 車站 ---------- */
+  {c:'station', a:'博多', n:'地鐵・JR 博多站', p:'每天都會經過', d:'地鐵機場線、新幹線、JR 都在這裡。筑紫口靠飯店，博多口靠巴士總站和 AMU PLAZA。', q:'博多駅'},
+  {c:'station', a:'博多', n:'地鐵祇園站', p:'D4 B 組（寺町）', d:'東長寺就在 1 號出口旁，承天寺、櫛田神社都走得到。博多站搭地鐵 1 站。', q:'祇園駅 福岡'},
+  {c:'station', a:'天神', n:'地鐵天神站／西鐵福岡（天神）站', p:'D5 電車（經天神的走法）', d:'地鐵天神站走到西鐵福岡（天神）站約 5–10 分，去太宰府也可以從西鐵這邊上車。', q:'西鉄福岡（天神）駅'},
+  {c:'station', a:'大濠', n:'地鐵大濠公園站', p:'D4 B 組 15:00、晚上回程', d:'福岡市美術館、大濠公園、すずな都在這站附近；博多搭空港線直達約 10 分。', q:'大濠公園駅'},
+  {c:'station', a:'六本松', n:'地鐵六本松站', p:'', d:'福岡市科學館就在車站旁邊。行程裡是坐計程車去，也可以搭地鐵七隈線。', q:'六本松駅'},
+  {c:'station', a:'太宰府', n:'西鐵太宰府站', p:'D5', d:'出站就是參道，走到天滿宮約 5 分。梅園うその餅就在車站旁。', q:'西鉄太宰府駅'},
+  {c:'station', a:'由布院', n:'JR 由布院站', p:'D3 15:56 坐由布院之森', d:'回程的由布院之森 4 號從這裡上車；車站旁有足湯和觀光案內所。', q:'由布院駅'},
+  {c:'station', a:'熊本', n:'JR 熊本站', p:'D4 A 組', d:'新幹線到站後，站前搭市電到熊本城・市役所前約 19 分。', q:'熊本駅'},
+  {c:'station', a:'熊本', n:'市電 熊本城・市役所前', p:'D4 A 組', d:'下車走到城彩苑、WA Collection 和服店。', q:'熊本城・市役所前 電停'},
+  {c:'station', a:'熊本', n:'市電 水前寺公園', p:'D4 A 組', d:'下車走約 3–6 分到水前寺成趣園。', q:'水前寺公園 電停'},
+  {c:'station', a:'篠栗', n:'JR 城戶南藏院前站', p:'', d:'去南藏院看臥佛的車站，博多搭 JR 約 26 分、¥450，出站走約 3 分。', q:'城戸南蔵院前駅'},
+
+  /* ---------- 景點 ---------- */
+  {c:'sight', a:'博多', n:'博多站前廣場聖誕市集・光之街博多', p:'D3 19:30', d:'博多站前廣場的聖誕市集和燈飾，有木屋小攤、熱紅酒和熱巧克力，2026 年還有限定馬克杯。小孩可以在燈海裡拍照。', i:'免費；到 12/25，平日 16:00、假日 12:00 開到 23:00', q:'博多駅前広場 クリスマスマーケット'},
+  {c:'sight', a:'博多', n:'博多千年門・承天寺', p:'D4 B 組 09:20', d:'千年門的門扉用的是太宰府天滿宮送的千年樟木，門後就是安靜的寺町。承天寺是烏龍麵、蕎麥麵、饅頭的發祥地，境內有紀念碑；石庭「洗濤庭」平常不開放。', i:'免費', q:'承天寺 博多'},
+  {c:'sight', a:'博多', n:'東長寺（福岡大佛）', p:'D4 B 組 10:25', d:'弘法大師在日本創建的第一座寺，朱紅色五重塔很醒目。大佛殿裡的福岡大佛是日本最大級的木造坐佛，高約 16 公尺；台座下有全暗的「地獄・極樂巡禮」，怕黑可以不走。', i:'09:00–16:45；大佛殿免費，地獄・極樂巡禮約 ¥50', q:'東長寺 博多'},
+  {c:'sight', a:'博多', n:'聖福寺', p:'D4 B 組 10:00（可省）', d:'榮西禪師開的日本第一座禪寺，境內很大、很安靜，適合慢慢走。累了可以省略。', i:'境內自由參觀', q:'聖福寺 博多'},
+  {c:'sight', a:'博多', n:'櫛田神社', p:'D4 B 組 11:00', d:'博多人口中的「お櫛田さん」，博多的總鎮守，相傳創立於 757 年。境內常年展示好幾層樓高的「飾り山笠」，還有樹齡千年的櫛田銀杏。', i:'境內免費；博多歷史館大人 ¥300', q:'櫛田神社 博多', l:[['介紹（福岡官方中文）','https://www.crossroadfukuoka.jp/tw/articles/kushidashrine']]},
+  {c:'sight', a:'博多', n:'樂水園', p:'', d:'博多商人的別邸改成的小庭園，可以坐在榻榻米上喝抹茶配和菓子，很適合阿嬤歇腳。', i:'週二休；入園 ¥100，抹茶附點心約 ¥500', q:'楽水園 福岡'},
+  {c:'sight', a:'博多', n:'川端通商店街', p:'', d:'有屋頂的老商店街，一路通到櫛田神社，下雨也能逛；中洲ぜんざい紅豆湯就在這附近。', i:'D4 B 組逛完櫛田神社可以順路走', q:'上川端商店街'},
+  {c:'sight', a:'博多', n:'中洲燈飾・博多屋台', p:'', d:'中洲那珂川沿岸的燈飾，加上一整排屋台（路邊攤）。屋台空間小，比較適合爸媽兩人去。', i:'燈飾到 1/12', q:'中洲 屋台'},
+  {c:'sight', a:'博多', n:'博多運河城（Canal City）', p:'', d:'大型商場，有噴水秀、店家和餐廳；離飯店不遠，下雨天的備案。', q:'キャナルシティ博多'},
+  {c:'sight', a:'博多', n:'住吉神社', p:'', d:'全日本最早的住吉神社之一，本殿是國家重要文化財；博多站走約 10 分，人少安靜。', q:'住吉神社 福岡'},
+  {c:'sight', a:'博多', n:'博多港塔', p:'', d:'免費登上展望台看博多港；對面 Bayside Place 有平價迴轉壽司（阿嬤不適合）。', i:'免費', q:'博多ポートタワー'},
+  {c:'sight', a:'博多', n:'波葉之湯（なみはの湯）', p:'', d:'博多港旁的日歸溫泉，有露天風呂和岩盤浴，可以待一整天；行程裡沒排，雨天或想泡湯時的備案。', i:'10:00–23:00；博多站坐公車約 20 分', q:'みなと温泉 波葉の湯'},
+  {c:'sight', a:'天神', n:'天神中央公園「光之森林」', p:'', d:'天神中央公園的聖誕燈飾，整片樹林都打上燈，小孩很喜歡；旁邊就是天神聖誕市集。', i:'免費；到 12/25', q:'天神中央公園'},
+  {c:'sight', a:'天神', n:'天神聖誕市集', p:'', d:'這趟最後一晚的聖誕市集，週六中午就開；有小攤、熱飲和聖誕小物。', i:'週六 12:00–23:00', q:'天神 クリスマスマーケット 天神中央公園'},
+  {c:'sight', a:'天神', n:'警固神社', p:'', d:'天神鬧區裡的安靜神社，旁邊有 Blue Bottle；D5 晚上逛天神時可以順路。', q:'警固神社'},
+  {c:'sight', a:'天神', n:'ACROS 福岡展望台', p:'', d:'外牆整片是階梯花園的建築，頂樓展望台免費，看得到天神和博多灣。', i:'免費（開放日請確認）', q:'アクロス福岡'},
+  {c:'sight', a:'中洲', n:'福岡亞洲美術館', p:'D4 B 組備案', d:'專門收藏亞洲近現代藝術的美術館，在博多 Riverain 大樓裡，有暖氣、有座位，適合天冷的備案。', q:'福岡アジア美術館'},
+  {c:'sight', a:'大濠', n:'福岡市美術館', p:'D4 B 組 15:20', d:'1 樓「東光院」佛教美術室有平安時代的佛像，2 樓吉田博版畫水彩展到 12/20、山內光枝展；戶外有草間彌生的黃南瓜，館內有咖啡廳可以坐。', i:'09:30–17:30（週一休）；收藏展 ¥200', q:'福岡市美術館', l:[['官方網站','https://www.fukuoka-art-museum.jp/']]},
+  {c:'sight', a:'大濠', n:'大濠公園', p:'D4 B 組 15:00', d:'環湖約 2 公里的大公園，有天鵝船、浮見堂、日本庭園；湖邊平路好走，美術館就在公園南邊。', i:'免費', q:'大濠公園'},
+  {c:'sight', a:'大濠', n:'teamLab 福岡城跡「光ノ祭」', p:'', d:'teamLab 在福岡城跡的戶外燈光藝術展，7 年才辦一次。石垣和樹林會跟著人的動作變色；在戶外，晚上很冷要穿暖。', i:'18:15–22:00（最後入場 21:30）。12/18 是平日：大人 ¥2,300、中高生 ¥1,300、小學生 ¥700、學齡前免費', q:'福岡城跡 舞鶴公園', l:[['活動介紹','https://www.crossroadfukuoka.jp/event/17386']], t:[['買門票（ARTNE 官方）','https://fukuoka-castle.ticket.artne.jp/#/'],['買門票（チケットぴあ）','https://w.pia.jp/t/teamlab-fukuokacastle/']]},
+  {c:'sight', a:'六本松', n:'福岡市科學館「Pingu 展」', p:'D4 B 組 16:55', d:'以「遊樂園」為主題的 Pingu 展，有動畫實際用過的黏土模型和可以玩的互動區。在科學館 3 樓，現場不賣票，要先上網買。', i:'09:30–18:00（17:30 停止入場）；一般 ¥1,800、小・中學生 ¥600、學齡前免費', q:'福岡市科学館', l:[['展覽官網','https://www.fukuokacity-kagakukan.jp/sp_exhibition/2026/07/pingu-ex.html']], t:[['買門票（ローソンチケット）','https://l-tike.com/event/mevent/?mid=788436']]},
+  {c:'sight', a:'篠栗', n:'南藏院（臥佛）', p:'', d:'世界最大級的青銅臥佛，全長 41 公尺、高 11 公尺；境內有瀑布和七福神像，是安靜的祈禱場所，建議排半天。服裝要遮肩、過膝。', i:'09:00–17:00；外國人入場 ¥300（18 歲以下免費），佛像體內參拜 ¥500', q:'南蔵院 篠栗', l:[['介紹（福岡官方中文）','https://www.crossroadfukuoka.jp/tw/spot/11999']]},
+  {c:'sight', a:'太宰府', n:'太宰府天滿宮・參道', p:'D5 09:25', d:'全國天滿宮的總本宮，供奉學問之神菅原道真。本殿 2026 年 5 月完成大整修重新開放；心字池上三座紅色太鼓橋代表過去、現在、未來。參道約 400 公尺、80 家店，邊走邊吃梅ヶ枝餅。', i:'境內免費', q:'太宰府天満宮'},
+  {c:'sight', a:'太宰府', n:'茅乃舎 太宰府天滿宮參道店', p:'D5 參道 12:00', d:'2025 年 11 月開幕，有內用座位、看得到庭園；有這家店限定的「和風だしスープ 梅」。招牌「茅乃舎だし」有柴魚，買給阿嬤的要看成分。', i:'營業時間出發前確認', q:'茅乃舎 太宰府天満宮参道店'},
+  {c:'sight', a:'太宰府', n:'BEAMS JAPAN 太宰府', p:'D5 參道 12:00', d:'2025 年 11 月開幕、九州第一家，約 180 種商品。和福岡在地店家合作的限定品：MOONSTAR 橡膠達摩 ¥3,520、久留米絣巾著托特包 ¥6,600、福岡花蓆餐墊 ¥2,750，還有店舖限定 logo 托特包。', i:'在參道附近；營業時間出發前確認', q:'BEAMS JAPAN 太宰府'},
+  {c:'food', a:'太宰府', n:'お石茶屋', p:'D5 參道（阿嬤休息）', v:'甜點', d:'天滿宮本殿北側最裡面的百年茶屋，梅ヶ枝餅點了才現烤。', m:'抹茶套餐（附梅ヶ枝餅 1 個）¥560', i:'10:30–16:30，不定休', q:'お石茶屋 太宰府'},
+  {c:'sight', a:'太宰府', n:'觀世音寺・戒壇院', p:'D5 B 組 14:00', d:'7 世紀後半由天智天皇為追悼母親齊明天皇發願建造，傳說鑑真和空海都曾停留。寶藏裡一排超過 5 公尺的重要文化財佛像；戒壇院是日本三戒壇之一。人少安靜，從天滿宮坐計程車去。', i:'境內自由；寶藏 9:00–17:00（16:30 停止入館），大人 ¥600、小・中學生 ¥150；戒壇院本堂 ¥500', q:'観世音寺 太宰府'},
+  {c:'sight', a:'太宰府', n:'だざいふ遊園地', p:'D5 A 組 14:00', d:'天滿宮旁的復古小遊樂園，有小火車、旋轉木馬，還能摸山羊、兔子、天竺鼠；平日人不多。', i:'週六 10:00 開；入園大人 ¥700、小孩 ¥500，遊樂設施另外買票', q:'だざいふ遊園地', l:[['介紹（福岡官方）','https://www.crossroadfukuoka.jp/spot/10025']]},
+  {c:'sight', a:'太宰府', n:'古賀新和服館 太宰府站前店', p:'', d:'132 年老舖，有兒童和服，可以線上先選衣服；行程裡和服排在熊本，這裡是備案。', q:'古賀新和服館 太宰府'},
+  {c:'sight', a:'由布院', n:'湯之坪街道', p:'D2 15:20、D3 14:20', d:'由布院站到金鱗湖之間的主要逛街路線，約 800 公尺，兩旁都是甜點、雜貨和伴手禮小店。', q:'湯の坪街道'},
+  {c:'sight', a:'由布院', n:'湯布院 Floral Village', p:'D3 13:20', d:'仿英國科茨沃爾德的童話小村莊，石屋、花園、拍照點很多；有貓咪咖啡廳和「貓頭鷹之森」可以互動，小孩會喜歡。', i:'09:30–17:30；村莊免費，貓頭鷹之森 13 歲以上 ¥700、4–12 歲 ¥500', q:'湯布院フローラルヴィレッジ', l:[['介紹（中文）','https://www.gltjp.com/zh-hant/directory/item/16521/']]},
+  {c:'sight', a:'由布院', n:'金鱗湖', p:'D2 13:00、D3 06:55 晨霧', d:'湖底湧出清水和溫泉，水溫比較高，秋冬的清晨湖面會冒出白霧。湖邊步道一圈約 400 公尺，湖裡有天祖神社的鳥居。', i:'免費', q:'金鱗湖', l:[['介紹（中文）','https://www.gltjp.com/zh-hant/directory/item/11555/']]},
+  {c:'sight', a:'由布院', n:'貓貓寺（湯布別院）', p:'', d:'IG 一日遊路線上的小寺，常有貓咪在境內曬太陽；在湯之坪街道附近，順路去看看。', q:'湯布院 湯布別院'},
+  {c:'sight', a:'熊本', n:'熊本城', p:'D4 A 組 12:00', d:'日本三名城之一，2016 年地震後修復中，可以走空中特別參觀通道到天守閣，最上層看得到熊本市區。7 月地震後關閉過，8/13 已重新開放。', i:'09:00–17:00；高中以上 ¥800、小・中學生 ¥300、學齡前免費', q:'熊本城', l:[['熊本城官網','https://castle.kumamoto-guide.jp/']], t:[['網路先買門票（VELTRA）','https://www.veltra.com/jp/japan/kumamoto/a/193493']]},
+  {c:'sight', a:'熊本', n:'城彩苑・熊本城博物館わくわく座', p:'D4 A 組 10:15', d:'熊本城腳下重現城下町的區域，有 23 家熊本小吃和伴手禮店。わくわく座有熊本城 VR、可以穿古裝拍照，每天 11:30 有武將隊表演。', i:'わくわく座 高中以上 ¥300、小・中學生 ¥100；用餐 11:00–18:00', q:'桜の馬場 城彩苑', l:[['介紹（中文）','https://www.gltjp.com/zh-hant/directory/item/12799/']]},
+  {c:'sight', a:'熊本', n:'上通商店街', p:'', d:'熊本市中心有屋頂的商店街，有老書店和蜂樂饅頭；穿和服走也不怕下雨。', q:'上通商店街 熊本'},
+  {c:'sight', a:'熊本', n:'水前寺成趣園', p:'D4 A 組 14:00', d:'熊本藩細川家的大名庭園，仿東海道五十三次造景，有小富士山和阿蘇伏流水的池塘，池裡很多鯉魚；穿和服拍照很漂亮。', i:'08:30–17:00；大人約 ¥400–500、6–15 歲 ¥200（WA Collection 和服方案含門票）', q:'水前寺成趣園', l:[['介紹（中文）','https://www.gltjp.com/zh-hant/directory/item/12862/']]},
+
+  /* ---------- 餐廳 ---------- */
+  {c:'food', a:'博多站', n:'AMU PLAZA 9–10F 餐廳街', p:'D1 備案、D3 晚餐', d:'博多站大樓頂樓兩層，一整層都是餐廳，日式、西式、中式都有，大家可以分開點。', m:'各點各的；阿嬤挑有蔬菜餐點的店', q:'アミュプラザ博多 くうてん'},
+  {c:'food', a:'博多站', n:'Campbell Early（AMU 9F）', p:'D1 備案', v:'甜點', d:'老牌水果店直營的甜點店，用當季水果做芭菲和鬆餅。', m:'公主芭菲 ¥2,980、甘王草莓千層派芭菲 ¥2,300、本日迷你芭菲配鬆餅', i:'11:00–22:00（最後點餐 21:30）', q:'キャンベル・アーリー 博多', l:[['店家資訊','https://savorjapan.com/0004028044/menus']]},
+  {c:'food', a:'博多站', n:'Evah Dining（博多站筑紫口）', p:'D1、D3 晚上、D4 備案', v:'素食', d:'博多站裡的素食便當攤，在筑紫口 AMU EST 一帶、Mister Donut 對面，只能外帶。有人回報不是每樣都純素，買的時候看標示。', m:'玄米素食便當、飯糰、捲餅、蛋糕', q:'Evah Dining 博多駅', l:[['評論（HappyCow）','https://www.happycow.net/reviews/evah-dining-macrobiotic-fukuoka-64505']]},
+  {c:'food', a:'博多站', n:'Mr.&Mrs.GREEN（AMU 10F）', p:'', v:'要問', d:'用九州蔬菜做的沙拉餐廳；招牌「ごちそうサラダ」有三種肉，阿嬤要點蔬菜的要先問。', m:'蔬菜沙拉、雜穀米塔可飯', i:'午餐 11:00–16:00、晚餐 17:00–23:00', q:'Mr.&Mrs.GREEN 博多', l:[['店家資訊','https://hitosara.com/0004028074/']]},
+  {c:'food', a:'博多站', n:'但馬屋（KITTE 博多 10F）', p:'', v:'要問', d:'國產牛、豬涮涮鍋吃到飽，蔬菜、白飯也不限；有座敷，帶小孩方便，座位建議先訂。', m:'午餐牛套餐 ¥1,500；加 ¥500 冰淇淋吃到飽。阿嬤湯底要問', i:'11:00–23:00', q:'但馬屋 KITTE博多', l:[['介紹','https://www.walkerplus.com/article/195150/']]},
+  {c:'food', a:'博多站', n:'みどり MILK STAND', p:'D2 09:00', v:'素食', d:'博多巴士總站 1 樓的牛奶站，玻璃瓶裝，上車前買一瓶。', m:'瓶裝牛奶 ¥120、由布院限定 ¥140', i:'08:00–20:00', q:'みどり MILK STAND 博多'},
+  {c:'food', a:'博多站', n:'Dacomecca', p:'D6 早餐', v:'要問', d:'7 點就開的人氣麵包店，排隊但很快。阿嬤挑沒有肉的。', m:'阿嬤：原味可頌、甜麵包；其他人：烤香腸麵包、明太子法棍', i:'07:00–19:00', q:'ダコメッカ 博多'},
+  {c:'food', a:'博多站', n:'Blue Bottle Coffee 博多店', p:'', v:'有素', d:'西日本 City 大樓 1 樓，九州第 2 間，91 席很好找位子；同棟還有 I’m donut ?。', m:'咖啡、甜點；同棟 I’m donut ? 的生甜甜圈', i:'08:00–20:00', q:'ブルーボトルコーヒー 博多'},
+  {c:'food', a:'博多站', n:'如水庵・西通り布丁（博多站 Ming）', p:'D5 晚上、伴手禮', v:'甜點', d:'同事推薦的兩家甜點，都在博多站 Ming 裡。', m:'如水庵 筑紫麻糬（常溫約 20 天）、西通り布丁（要冷藏）', i:'09:00–21:00', q:'如水庵 博多駅 マイング'},
+  {c:'food', a:'博多站', n:'Shake Shack 博多店', p:'', v:'有素', d:'九州第一家，在西日本 City 大樓 1 樓；小孩愛吃漢堡薯條。', m:'甘王草莓奶昔（阿嬤可喝）、明太美乃滋薯條', i:'11:00–22:00', q:'シェイクシャック 博多'},
+  {c:'food', a:'祇園・中洲', n:'中洲ぜんざい', p:'', v:'素食', d:'1952 年的老店，現烤麻糬紅豆湯，冬天喝很暖；只收現金。', m:'麻糬紅豆湯 ¥600', i:'11:00–17:00，週三、週日、假日休', q:'中洲ぜんざい'},
+  {c:'food', a:'祇園・中洲', n:'山水水出珈琲', p:'', v:'有素', d:'中洲川端站旁的老咖啡館，¥100 早餐很有名；只收現金。', m:'¥100 早餐（麵包＋咖啡）', i:'08:00–16:30', q:'山水水出珈琲 川端'},
+  {c:'food', a:'祇園・中洲', n:'FUK COFFEE', p:'', v:'有素', d:'櫛田神社前站旁的咖啡廳，只能內用的冰淇淋硬布丁很受歡迎。', m:'冰淇淋硬布丁、咖啡', i:'08:00–20:00', q:'FUK COFFEE 祇園'},
+  {c:'food', a:'祇園・中洲', n:'元祖博多めんたい重', p:'', v:'不適合', d:'明太子專門店，阿嬤不能吃；爸媽想吃明太子可以去，可網路訂位。', m:'明太子重 ¥1,800 起、料亭布丁 ¥680', i:'07:00–23:00', q:'元祖博多めんたい重'},
+  {c:'food', a:'天神', n:'chano-ma 福岡（PARCO 新館 3F）', p:'', v:'要問', d:'有床墊座位和半包廂，小孩可以在上面放鬆。定食可以選 2 樣小菜，附的豚汁有豬肉，阿嬤要請店家換。', m:'選べるお重ごはん ¥1,590', i:'10:00–20:30', q:'chano-ma 福岡パルコ', l:[['介紹','https://macaro-ni.jp/175682']]},
+  {c:'food', a:'天神', n:'ナーナック 福岡店', p:'', v:'有素', d:'親不孝通的老牌印度料理，有蔬菜咖哩和烤餅；點套餐時請店家換成蔬菜咖哩。', m:'キッチンタリ ¥1,397（咖哩要換素的）、烤餅、拉西', q:'ナーナック 福岡店', l:[['食べログ','https://tabelog.com/fukuoka/A4001/A400103/40003479/']]},
+  {c:'food', a:'天神', n:'SURAJ', p:'', v:'有素', d:'天神站走約 2 分的印度料理，開了 25 年左右的老店，辣度可以調到 0。', m:'蔬菜咖哩、烤餅（辣度選 0 辣）', q:'SURAJ 天神'},
+  {c:'food', a:'天神', n:'KUA`AINA（Solaria Plaza 7F）', p:'', v:'有素', d:'夏威夷漢堡店，小孩愛吃漢堡和鬆餅。', m:'漢堡、鬆餅', i:'11:00–20:00（最後點餐 19:30）', q:'クアアイナ 福岡ソラリアプラザ店', l:[['店家資訊','https://www.hotpepper.jp/strJ001175777/']]},
+  {c:'food', a:'天神', n:'Sonu Sonu', p:'', v:'素食', d:'全植物性、不用蛋奶的餐廳，可以切換英文點餐；天神站走約 7 分。', m:'素漢堡、巴西莓碗', q:'Sonu Sonu 天神'},
+  {c:'food', a:'天神', n:'106 South Indian 天神店', p:'', v:'有素', d:'百名店的南印度料理，有素咖哩。', m:'素咖哩套餐（午餐 ¥1,600 起）', i:'午 11:00–15:00、晚 17:00–22:00', q:'106 South Indian 天神'},
+  {c:'food', a:'藥院', n:'茶舗ふりゅう', p:'', v:'素食', d:'八女茶專門的小茶舖，熱的抹茶拿鐵奶泡很厚。', m:'八女一番茶抹茶拿鐵 ¥890（點熱的）', i:'11:00–18:00，週二、三休', q:'茶舗ふりゅう'},
+  {c:'food', a:'藥院', n:'Rota Cafe Fukuoka', p:'D4 B 組 11:30', v:'素食', d:'完全不用動物性食材、蛋奶和白砂糖的純素咖啡廳，用發酵食品、玄米和當季食材。官方資料寫要先預約。', m:'大豆唐揚玄米蔬菜碗附味噌湯 ¥1,430、Rota 特製拼盤 ¥1,650、大豆肉醬義大利麵 ¥1,430', i:'11:00–17:00，週日和假日休', q:'Rota Cafe Fukuoka', l:[['介紹（福岡官方中文）','https://www.crossroadfukuoka.jp/tw/vegetarian-muslim/16799']]},
+  {c:'food', a:'藥院', n:'Vegan Ramen YADOKARI', p:'D4 B 組備案', v:'素食', d:'全素拉麵店，Rota Cafe 客滿時坐計程車約 5 分。', m:'全素博多拉麵', q:'Vegan Ramen YADOKARI 福岡市中央区平尾3-22-3'},
+  {c:'food', a:'大濠', n:'精進料理すずな', p:'D4 B 組 18:30', v:'素食', d:'整間精進料理，連高湯都不用動物性食材，用福岡當季蔬菜；空間寬敞安靜，離大濠公園站約 270 公尺。', m:'季節精進懷石（約 ¥8,000–10,000）、九州地酒', i:'17:00–21:00，週日休；一定要先訂位', q:'精進料理すずな 福岡', t:[['TableCheck 訂位','https://www.tablecheck.com/suzuna-shoujin']]},
+  {c:'food', a:'大濠', n:'&LOCALS 大濠公園', p:'', v:'有素', d:'大濠公園湖邊的和食茶屋，看得到湖景。高湯蛋捲有柴魚，阿嬤點茶和和菓子。', m:'抹茶、焙茶、和菓子', i:'09:00–18:30，週一休', q:'&LOCALS 大濠公園'},
+  {c:'food', a:'大濠', n:'珈琲 美美', p:'', v:'有素', d:'法蘭絨手沖的老派咖啡名店，在赤坂，離大濠公園不遠。', m:'手沖咖啡', i:'咖啡 12:00–18:00', q:'珈琲美美 赤坂'},
+  {c:'food', a:'由布院', n:'鞠智 cucuchi', p:'D2 15:20', v:'甜點', d:'飛驒高山古民家移建的和洋菓子店，現做銅鑼燒必吃，附設咖啡廳可以坐。', m:'現做銅鑼燒（紅豆 ¥390）、伴手禮蛋糕', q:'由布院 鞠智'},
+  {c:'food', a:'由布院', n:'telato', p:'D2 13:00', v:'甜點', d:'金鱗湖附近的冰淇淋店。', m:'5 倍濃抹茶冰淇淋', q:'telato 湯布院'},
+  {c:'food', a:'由布院', n:'由布院 Milch', p:'D2 15:20', v:'甜點', d:'由布院牛奶做的布丁和起司蛋糕，常排隊但很快。', m:'原味布丁 ¥360、半熟起司蛋糕', q:'由布院ミルヒ'},
+  {c:'food', a:'由布院', n:'B-speak', p:'D3 14:20', v:'甜點', d:'由布院最有名的蛋糕捲，只在店頭賣。', m:'P ロール（蛋糕捲）', q:'B-speak 由布院'},
+  {c:'food', a:'由布院', n:'日本茶 5toku', p:'D3 14:20', v:'素食', d:'日本茶專門店。', m:'抹茶 ¥800（點無糖再自己加）', q:'日本茶 5toku 湯布院'},
+  {c:'food', a:'由布院', n:'Miffy 森之麵包店', p:'D3 13:20', v:'要問', d:'Miffy 造型麵包，小孩會喜歡；隔壁廚房雜貨店可以刻名字筷子。', m:'Miffy 造型麵包（阿嬤挑沒有肉的）', q:'ミッフィー森のきっちん 湯布院'},
+  {c:'food', a:'由布院', n:'SNOOPY 茶屋', p:'D2 15:20', v:'要問', d:'SNOOPY 主題餐廳和甜點，在湯之坪街道上，可以坐下來吃。', m:'造型甜點、定食（阿嬤點之前先問）', q:'スヌーピー茶屋 由布院'},
+  {c:'food', a:'由布院', n:'ゆふそら', p:'', v:'要問', d:'蕎麥粉可麗餅（ガレット）店，可以坐下來吃；問有沒有只放蛋、起司、蔬菜的。', m:'蔬菜或起司蛋 ガレット', q:'ゆふそら 湯布院'},
+  {c:'food', a:'由布院', n:'陽だまり食堂', p:'D3 午餐候選', v:'要問', d:'由布院站走約 3 分，農產品直賣所附設的家常定食。', m:'陽だまり定食（阿嬤先問有沒有肉）', q:'陽だまり食堂 由布院'},
+  {c:'food', a:'由布院', n:'Murata 不生庵', p:'', v:'要問', d:'湯之坪街道上的蕎麥麵店，坐下來吃；麵湯和沾醬多半有柴魚。', m:'ざるそば（沾醬要問）', q:'Murata 不生庵 湯布院'},
+  {c:'food', a:'由布院', n:'古式手打ちそば 泉', p:'D2 午餐備案', v:'要問', d:'金鱗湖旁的蕎麥麵店，店裡明亮看得到湖。', m:'おろしそば、せいろそば（沾醬要問）', q:'古式手打ちそば泉 湯布院'},
+  {c:'food', a:'由布院', n:'茶房 天井棧敷', p:'D2 13:40', v:'甜點', d:'金鱗湖旁的老咖啡館，招牌蛋糕「モンユフ」像由布岳。', m:'モンユフ（起司蛋糕）', q:'茶房 天井桟敷 湯布院'},
+  {c:'food', a:'由布院', n:'湯布院金賞可樂餅', p:'', v:'要問', d:'得過全國可樂餅金賞；多數口味是肉餡，有沒有蔬菜口味要現場問。', m:'金賞コロッケ ¥170', q:'湯布院金賞コロッケ'},
+  {c:'food', a:'熊本', n:'城彩苑「桜の小路」', p:'D4 A 組午餐', v:'要問', d:'熊本城腳下的小吃街，23 家熊本名店。', m:'いきなり団子（地瓜紅豆麻糬）、辛子蓮根、熊本拉麵（阿嬤不在 A 組）', i:'用餐 11:00–18:00', q:'桜の馬場 城彩苑 桜の小路'},
+  {c:'food', a:'熊本', n:'蜂楽饅頭 上通', p:'', v:'甜點', d:'熊本人從小吃到大的車輪餅。', m:'黑（紅豆）、白（白豆沙）', q:'蜂楽饅頭 上通'},
+  {c:'food', a:'太宰府', n:'梅の花 太宰府別荘 自然庵', p:'D5 16:30 晚餐', v:'素食', d:'天滿宮後面的豆腐湯葉懷石，庭園很漂亮；有菜食懷石，要先預約；這次排晚餐 16:30。', m:'菜食懷石約 ¥5,800–6,000（湯葉豆腐和黑芝麻豆腐、湯豆腐、豆乳麻糬）、菜食午餐 ¥4,000', i:'午餐 11:00–、晚餐 16:30–21:00（LO 20:00），菜食懷石 16:30–19:00 點餐；092-928-7787', q:'梅の花 太宰府別荘 自然庵', l:[['介紹（福岡官方）','https://www.crossroadfukuoka.jp/vegetarian-muslim/16818']], t:[['網路訂位（ぐるなび）','https://r.gnavi.co.jp/f000135/']]},
+  {c:'food', a:'太宰府', n:'天滿屋 梅ヶ枝餅', p:'D5 參道', v:'素食', d:'參道上邊走邊吃的烤麻糬，裡面包紅豆。', m:'梅ヶ枝餅 ¥180', q:'天満屋 梅ヶ枝餅 太宰府'},
+  {c:'food', a:'太宰府', n:'梅園菓子処 うその餅', p:'D5 參道', v:'素食', d:'西鐵太宰府站旁的和菓子老舖。', m:'うその餅（青紫蘇求肥麻糬，附鷽鳥小人偶）', q:'梅園菓子処 太宰府'},
+  {c:'food', a:'太宰府', n:'小鳥居茶房', p:'D5 參道', v:'甜點', d:'參道上的茶房。', m:'生布丁冰 ¥580、抹茶口味 ¥680', q:'小鳥居茶房 太宰府'},
+  {c:'food', a:'太宰府', n:'茶和々 太宰府店', p:'D5 參道', v:'素食', d:'八女抹茶專門店。', m:'八女抹茶飲品；抹茶粉「極」適合加牛奶', i:'09:30–17:30', q:'茶和々 太宰府'},
+  {c:'food', a:'太宰府', n:'寺子屋本舗', p:'D5 參道', v:'要問', d:'現烤仙貝店；明太子口味阿嬤不能吃。', m:'原味仙貝（阿嬤）、明太子美乃滋仙貝 ¥300（其他人）', q:'寺子屋本舗 太宰府'},
+  {c:'sight', a:'由布院', n:'由布院ステンドグラス美術館', p:'D2 14:20', d:'英國古董彩繪玻璃美術館，還有用日田杉蓋的小教堂「聖ロバート教會」，自然光透進彩繪玻璃很漂亮，像童話場景；館內不能拍照。', i:'9:00–18:00；大人 ¥1,000、中小學生 ¥500', q:'由布院ステンドグラス美術館'},
+  {c:'sight', a:'由布院', n:'觀光辻馬車（備案）', p:'', d:'由布院站前出發的馬車，繞田園經過佛山寺、宇奈岐日女神社再回車站，約 50 分；御者會沿路介紹。當天早上才受理預約，先到先得。', i:'大人 ¥2,500、4 歲到小學生 ¥1,800（2025 年資料）；現金或 PayPay；1 月到 3/1 停駛，雨天和馬不舒服時停', q:'由布院駅 観光辻馬車'},
+  {c:'sight', a:'由布院', n:'佛山寺', p:'D3 12:45', d:'由布岳信仰的臨濟宗古寺，元祿年間的茅葺鐘樓門和石垣參道，杉林竹林很安靜。', i:'7:00–18:00，境內自由參觀', q:'佛山寺 由布院'},
+  {c:'sight', a:'由布院', n:'宇奈岐日女神社（六所宮）', p:'D3 12:05', d:'由布院的守護神社，境內老杉林，保留颱風倒下的御神木切株；由布院站走約 15 分。', i:'境內自由參觀', q:'宇奈岐日女神社'},
+  {c:'sight', a:'太宰府', n:'天開稻荷社・奧之院', p:'D5 13:00', d:'九州最古老的稻荷社，在天滿宮境內最裡面的小山丘上；社殿後面的石室是奧之院，路窄又陡。御朱印在天滿宮授與所領。', i:'6:30–19:00；免費', q:'天開稲荷社 太宰府'},
+  {c:'food', a:'由布院', n:'湯布院 神樂', p:'D2 11:50', v:'要問', d:'現場蒸的蒸籠料理和蔬菜料理，230 席、可以訂團體；餐廳資料寫有素食餐點，高湯和沾醬要先問。', m:'蔬菜蒸籠（請改昆布高湯）', i:'11:00–15:00（LO 14:00），週四休；0977-75-9570', q:'湯布院 神楽'},
+  {c:'food', a:'由布院', n:'Siesta Organic Cafe', p:'D2、D3 午餐備案', v:'有素', d:'車站附近的有機咖啡廳，有純素餐點；營業日和熱食要先確認。', m:'純素餐點', q:'Siesta Organic Cafe Yufuin'},
+  {c:'food', a:'博多站', n:'博多魚藏（都飯店博多 2F）', p:'D1、D3 晚餐候選', v:'要問', d:'筑紫口旁，觀光資訊寫有素食選項；高湯、熱食和堅果交叉接觸要先問。', i:'11:00–15:00、17:00–23:00', q:'博多魚蔵 都ホテル博多'},
+  {c:'food', a:'博多', n:'THE MARKET F（君悅酒店）', p:'D3 晚餐、D4 B 組備案', v:'有素', d:'運河城旁君悅酒店的全日餐廳，有純素咖哩等餐點，價格較高。', i:'平日 6:30–21:00；092-282-2803', q:'グランドハイアット福岡 ザ マーケット エフ'},
+  {c:'food', a:'太宰府', n:'山菜 日和・お茶々', p:'D5 午餐候選', v:'要問', d:'太宰府站走約 1 分的古民家，用當季山菜和蔬菜做御膳、天むす；42 席，建議預約，高湯要先問。', m:'おまかせ膳、山菜天むす', q:'山菜 日和・お茶々 太宰府'},
+  {c:'food', a:'太宰府', n:'お食事処 かさの家', p:'D5 午餐候選', v:'要問', d:'1922 年創業的梅ヶ枝餅老舖，有季節餐點，可以坐下來吃。', m:'抹茶套餐（附梅ヶ枝餅）約 ¥650', q:'かさの家 太宰府'},
+  {c:'food', a:'太宰府', n:'寿庵 寺田屋', p:'D5 09:15', v:'要問', d:'參道上的梅干專門店，買個別包裝的「一粒うめ」，參拜後把種子放進「梅の種」納め所。', m:'一粒うめ、飛梅漬', i:'9:00–17:30', q:'寿庵 寺田屋 太宰府'}
+];
+
+const MARTS = [
+  ['サニー 駅南店','博多駅南 3-4-24，跟飯店同一區，走路約 10 分內（估計）；一般超市，蔬菜、豆腐、牛奶都有。營業時間出發前確認','サニー 駅南店 福岡市博多区博多駅南3-4-24'],
+  ['ロピア 博多ヨドバシ店','Yodobashi 博多 4F，在筑紫口這一側、回飯店順路；大型平價超市，10:00–20:00','ロピア 博多ヨドバシ店'],
+  ['西鉄ストア レガネットキュート','博多巴士總站裡（博多口那一側），小包裝蔬菜、切好的菜、熟食多；7:00–22:00','レガネットキュート 博多バスターミナル'],
+  ['北野エース（博多阪急 B1F）','百貨地下的高級超市，調味料和小份量食材','北野エース 博多阪急'],
+  ['便利商店','飯店到博多站一路上都有，24 小時；牛奶、雞蛋、飯糰、水果','ローソン 博多駅前']
+];
+document.getElementById('marts').innerHTML = MARTS.map((m) => '<li><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(m[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(m[0]) + ' ↗</a><span>' + esc(m[1]) + '</span></li>').join('');
+const CATS = [['sight','景點'],['food','餐廳'],['hotel','飯店'],['bus','巴士站'],['station','車站']];
+const PL_KEY = 'fukuoka-2026-places';
+let plCat = 'sight', plOnly = false;
+try { const sv = JSON.parse(localStorage.getItem(PL_KEY) || '{}'); if (sv.c) plCat = sv.c; plOnly = !!sv.o; } catch (e) {}
+const plBox = document.getElementById('places');
+const mapsUrl = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const VEGT = {'素食':['veg','阿嬤可吃'], '有素':['veg2','有素食餐點'], '要問':['ask','阿嬤要先問'], '甜點':['sweet','甜點'], '不適合':['no','阿嬤不適合']};
+const lk = (pair, cls) => '<a class="' + cls + '" href="' + esc(pair[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(pair[0]) + ' ↗</a>';
+const renderPlaces = () => {
+  const counts = {}; PL.forEach((x) => { counts[x.c] = (counts[x.c] || 0) + 1; });
+  let list = PL.filter((x) => x.c === plCat);
+  const filterable = plCat === 'sight' || plCat === 'food';
+  if (filterable && plOnly) list = list.filter((x) => x.p);
+  const areas = [];
+  list.forEach((x) => { if (!areas.includes(x.a)) areas.push(x.a); });
+  const card = (x) => {
+    const plan = x.p ? '<span class="pbadge on">行程：' + esc(x.p) + '</span>' : '<span class="pbadge off">沒排進行程</span>';
+    const veg = x.v ? '<span class="etag ' + VEGT[x.v][0] + '">' + esc(VEGT[x.v][1]) + '</span>' : '';
+    const links = lk(['開地圖', mapsUrl(x.q)], 'pl-map') + (x.l || []).map((p) => lk(p, 'pl-info')).join('') + (x.t || []).map((p) => lk(p, 'pl-buy')).join('');
+    return '<article class="pc' + (x.p ? '' : ' unplanned') + '"><h4>' + esc(x.n) + '</h4><div class="pbadges">' + plan + veg + '</div>' +
+      '<p>' + esc(x.d) + '</p>' + (x.m ? '<p class="dish"><b>推薦</b>' + esc(x.m) + '</p>' : '') + (x.i ? '<p class="pinfo"><b>時間・費用</b>' + esc(x.i) + '</p>' : '') +
+      '<div class="plinks">' + links + '</div></article>';
+  };
+  plBox.innerHTML = '<div class="plcats" role="tablist" aria-label="地點分類">' + CATS.map((c) => '<button type="button" class="plcat" role="tab" data-c="' + c[0] + '" aria-selected="' + (c[0] === plCat) + '">' + esc(c[1]) + '<span>' + (counts[c[0]] || 0) + '</span></button>').join('') + '</div>' +
+    (filterable ? '<div class="plbar"><label class="plonly"><input type="checkbox" id="pl-only"' + (plOnly ? ' checked' : '') + '> 只看有排進行程的</label><span class="plhint">灰色卡片是 IG 清單裡有、但這次沒排進去的，時間多可以去。</span></div>' : '') +
+    (plCat === 'sight' ? '<p class="plhint">要買票的景點，卡片下面有紅色的「買門票」連結。營業時間和價格可能變動，出發前再看一次。</p>' : '') +
+    (plCat === 'food' ? '<p class="plhint">小孩堅果過敏：點餐前先給店家看過敏小卡。日式麵類的湯和沾醬多半有柴魚，阿嬤要先問。</p>' : '') +
+    areas.map((ar) => '<h3 class="plarea">' + esc(ar) + '</h3><div class="pcgrid">' + list.filter((x) => x.a === ar).map(card).join('') + '</div>').join('');
+};
+plBox.addEventListener('click', (e) => {
+  const b = e.target.closest('.plcat');
+  if (b) { plCat = b.dataset.c; try { localStorage.setItem(PL_KEY, JSON.stringify({c: plCat, o: plOnly})); } catch (er) {} renderPlaces(); }
+});
+plBox.addEventListener('change', (e) => {
+  if (e.target.id === 'pl-only') { plOnly = e.target.checked; try { localStorage.setItem(PL_KEY, JSON.stringify({c: plCat, o: plOnly})); } catch (er) {} renderPlaces(); }
+});
+renderPlaces();
+
+/* copy cards */
+document.querySelectorAll('.copy').forEach((btn) => btn.addEventListener('click', async () => {
+  const el = document.getElementById(btn.dataset.t);
+  const txt = el ? el.innerText : '';
+  try { await navigator.clipboard.writeText(txt); btn.textContent = '已複製'; }
+  catch (e) { btn.textContent = '請長按文字複製'; }
+  setTimeout(() => { btn.textContent = '複製日文'; }, 2000);
+}));
+
+/* checklist */
+const KEY = 'fukuoka-2026-checklist-v2';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+const box = document.getElementById('lists-box');
+box.innerHTML = LISTS.map((l) => '<div class="card"><h3>' + esc(l.title) + '</h3>' + l.items.map((it, j) => {
+  const id = l.id + '-' + j;
+  return '<label class="check' + (saved[id] ? ' done' : '') + '" for="ck-' + id + '"><input type="checkbox" id="ck-' + id + '" data-id="' + id + '"' + (saved[id] ? ' checked' : '') + '><span>' + esc(it) + '</span></label>';
+}).join('') + '</div>').join('');
+const total = LISTS.reduce((n, l) => n + l.items.length, 0);
+const prog = () => { const n = Object.values(saved).filter(Boolean).length; document.getElementById('progress').textContent = '　已完成 ' + n + ' / ' + total; };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} prog(); };
+box.addEventListener('change', (e) => {
+  const t = e.target;
+  if (!t.dataset.id) return;
+  saved[t.dataset.id] = t.checked;
+  t.closest('.check').classList.toggle('done', t.checked);
+  save();
+});
+document.getElementById('reset').addEventListener('click', () => {
+  saved = {};
+  box.querySelectorAll('input').forEach((i) => { i.checked = false; i.closest('.check').classList.remove('done'); });
+  save();
+});
+prog();
+}
+</script>
+</body>
+</html>
