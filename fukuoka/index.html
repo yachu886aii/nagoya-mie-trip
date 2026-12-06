@@ -197,9 +197,33 @@ footer p{margin:0 0 8px}
 .cmp tbody th{white-space:nowrap;color:var(--green);background:var(--paper)}
 .cmp .on{background:var(--gold-l);font-weight:700}
 .box.eve{border-color:var(--gold);background:var(--gold-l)}
-.fcrain{font-family:"Noto Serif TC",serif;font-weight:900;font-size:24px;color:var(--green);margin:2px 0 6px!important}.fcspot{font-weight:700;margin-top:6px!important}.fcl{list-style:none;margin:0;padding:0;font-size:17px}.fcl li{margin-bottom:4px}.fcl b{display:block;font-size:15px;color:var(--ink2);font-weight:700}.fcnorm{font-size:15px;color:var(--ink2);margin-top:8px!important}.fclink{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.fcadv{display:grid;gap:4px;margin:4px 0 10px!important;padding:0;list-style:none}.fcadv li{font-size:19px;font-weight:700;line-height:1.5}.fcadv li.t{font-size:17px;font-weight:400;color:var(--ink2)}.fcspot{font-weight:700;margin-top:6px!important}.fcl{list-style:none;margin:0;padding:0;font-size:17px}.fcl li{margin-bottom:4px}.fcl b{display:block;font-size:15px;color:var(--ink2);font-weight:700}.fcnorm{font-size:15px;color:var(--ink2);margin-top:8px!important}.fclink{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .jpcard h3{font-size:22px;margin-bottom:10px}.jp{font-size:20px;line-height:1.8;margin:0 0 10px;background:var(--bg);border-radius:12px;padding:12px 14px}.zh{font-size:16px;color:var(--ink2);margin:0 0 12px}
 #backup .card h3{font-size:22px;margin-bottom:8px}
+.box.fc{grid-column:1/-1;background:var(--paper);border-color:var(--green2)}
+.fcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:2px 24px}
+.today{display:inline-block;font-size:16px;font-weight:700;background:var(--gold);color:#fff;border-radius:999px;padding:2px 12px;vertical-align:6px;margin-left:10px;white-space:nowrap}
+.pick.is-today{border-color:var(--gold);border-width:3px}
+.count .cd-msg{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(26px,3.4vw,32px);color:var(--green);margin:0 0 4px}
+.count .cd-sub{font-weight:400;color:var(--ink2)}
+.count .cd-next{font-size:18px;font-weight:400;color:var(--ink);margin:10px 0 10px;border-top:2px dashed var(--line);padding-top:10px}
+.count .cd-next b{color:var(--green);display:block}
+.swipehint{display:none;font-size:16px;color:var(--ink2);margin:0 0 10px}
+@media(hover:none) and (pointer:coarse){.swipehint{display:block}}
+.due{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:0 9px;margin-left:8px;border:2px solid var(--line);color:var(--ink2);white-space:nowrap;vertical-align:2px;text-decoration:none}
+.due.hot{border-color:var(--red);color:var(--red);background:var(--red-l)}
+.crow{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--line)}
+.crow .check{flex:1;border-bottom:0}
+.del{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--line);background:var(--paper);color:var(--ink2);border-radius:10px;min-width:56px;min-height:44px;cursor:pointer;flex:none}
+.addrow{display:flex;gap:8px;margin-top:14px}
+.addrow input{flex:1;min-width:0;font:inherit;font-size:18px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:56px;background:var(--paper);color:var(--ink)}
+.addrow input:focus-visible,.del:focus-visible{outline:4px solid var(--gold);outline-offset:1px}
+.hotel details{margin-top:4px}
+.hotel summary{cursor:pointer;font-weight:700;color:var(--green);min-height:48px;display:flex;align-items:center;gap:6px}
+.hotel summary:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.tonight{display:inline-block;margin-left:8px;background:var(--green2);color:#fff;font-weight:700;border-radius:10px;padding:2px 12px;font-size:18px}
+.card.past{opacity:.6}
+.pastnote{display:inline-block;font-family:"Noto Sans TC",sans-serif;font-size:15px;font-weight:700;color:var(--ink2);background:#e7ece9;border-radius:999px;padding:0 10px;margin-left:8px;vertical-align:3px}
 @media(max-width:900px){.grpbar{display:block}.cols{grid-template-columns:minmax(0,1fr)}.cols[data-grp=A] .colB,.cols[data-grp=B] .colA{display:none}}
 @media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.day-body{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.hero-top{grid-template-columns:minmax(0,1fr)}.grid2,.lists{grid-template-columns:minmax(0,1fr)}.nav a{font-size:17px;padding:6px 12px}}
@@ -264,8 +288,9 @@ footer p{margin:0 0 8px}
   <div class="wrap">
     <div class="sec-head"><h2>每日行程</h2><p>點下面的日子看那一天。A 組＝爸爸、媽媽、兩個女兒；B 組＝阿嬤、姑姑。</p></div>
     <div class="picker" id="picker" aria-label="選擇哪一天"></div>
+    <p class="swipehint">在行程上左右滑，也可以換到前一天、後一天。</p>
     <article class="day" id="day" aria-live="polite"></article>
-    <p class="legend">天氣框是 tenki.jp 和 Weathernews 兩家的預報（12/6 傍晚抓取），下面附往年 12 月平均；每天更新的預報看<a href="https://claude.ai/artifact/CuexF6ew3PSkwNqmmdUUnB" target="_blank" rel="noopener noreferrer">天氣儀表板</a>。</p>
+    <p class="legend" id="fc-legend"></p>
   </div>
 </section>
 
@@ -283,12 +308,12 @@ footer p{margin:0 0 8px}
   <div class="wrap">
     <div class="sec-head"><h2>航班</h2><p>時間都是當地時間，日本比台灣快 1 小時。</p></div>
     <div class="grid2">
-      <article class="card ticket">
+      <article class="card ticket" id="fl-out">
         <h3>去程　12/15（二）星宇 JX840</h3>
         <div class="leg"><div><div class="t">14:45</div><div class="ap">桃園</div></div><div class="mid">飛約 2 小時 15 分</div><div class="r"><div class="t">18:00</div><div class="ap">福岡國際線</div></div></div>
         <ul class="meta"><li>每人托運 1 件 23 公斤、手提 7 公斤</li><li>落地後坐大型計程車，或到 1 樓 6・7 號站牌坐巴士去博多站</li><li>阿嬤、姑姑是 Alaska 里程票，其他四人現金票；兩組分開確認行李額度和阿嬤的蛋奶素特別餐</li></ul>
       </article>
-      <article class="card ticket">
+      <article class="card ticket" id="fl-back">
         <h3>回程　12/20（日）星宇 JX843</h3>
         <div class="leg"><div><div class="t">12:10</div><div class="ap">福岡國際線</div></div><div class="mid">飛約 2 小時 40 分</div><div class="r"><div class="t">13:50</div><div class="ap">桃園</div></div></div>
         <ul class="meta"><li>每人托運 1 件 23 公斤、手提 7 公斤</li><li>08:30 退房，約 09:00 到機場（起飛前約 3 小時）</li></ul>
@@ -316,26 +341,32 @@ footer p{margin:0 0 8px}
   <div class="wrap">
     <div class="sec-head"><h2>住宿</h2><p>共 5 晚，每次都是 2 間房。最下面有飯店附近的超市。</p></div>
     <div class="grid3">
-      <article class="card hotel">
+      <article class="card hotel" data-nights="2026-12-15">
         <span class="when">12/15（二）住 1 晚</span>
         <h3>Dream Inn Hakata</h3>
+        <details open><summary>住宿資訊（地址、怎麼去）</summary>
         <ul><li>房間有廚房、洗衣烘衣機</li><li>下午 3 點後入住，早上 10 點前退房</li><li>12/16–17 大行李寄放在這裡</li></ul>
         <div class="go"><b>怎麼去</b>：博多站筑紫口走路約 11 分。最近的地鐵是博多站（機場線），最近的巴士站是「駅南二丁目」。</div>
         <div class="addr">福岡市博多區博多駅南 2-11-25</div>
+        </details>
       </article>
-      <article class="card hotel">
+      <article class="card hotel" data-nights="2026-12-16">
         <span class="when">12/16（三）住 1 晚</span>
         <h3>二本之葦束（由布院）</h3>
+        <details open><summary>住宿資訊（地址、怎麼去）</summary>
         <ul><li>全館 13 棟獨棟小屋，8 個包租溫泉免費</li><li>晚餐懷石（18:00 或 18:30）、早餐；阿嬤蛋奶素已告知，等旅館書面確認</li><li>入住 15:00–18:00、退房 11:00；接送免費，要先約</li></ul>
         <div class="go"><b>怎麼去</b>：由布院站坐計程車約 7 分，走路太遠。D2 請旅館 17:00 來接；過夜包用由布院站的ゆふいんチッキ寄到旅館。</div>
         <div class="addr">由布市湯布院町川北 918-18</div>
+        </details>
       </article>
-      <article class="card hotel">
+      <article class="card hotel" data-nights="2026-12-17,2026-12-18,2026-12-19">
         <span class="when">12/17（四）起住 3 晚</span>
         <h3>Dream Inn Hakata 主樓</h3>
+        <details open><summary>住宿資訊（地址、怎麼去）</summary>
         <ul><li>2 間、各 3 張雙人床，同一層樓</li><li>有小廚房，阿嬤可以自己煮素湯</li><li>下午 3 點後入住，早上 10 點前退房</li></ul>
         <div class="go"><b>去機場</b>：走到博多站筑紫口，坐直達巴士到國際線約 20–25 分。</div>
         <div class="addr">和 12/15 同一個地址</div>
+        </details>
       </article>
     </div>
     <article class="card mart">
@@ -394,7 +425,7 @@ footer p{margin:0 0 8px}
 
 <footer class="band">
   <div class="wrap">
-    <p>行程依家族 MASTER v10（2026-12-06）整理，D2、D3、D5、D6 再細排（2026-12-06 更新）；餐廳取自<a href="https://claude.ai/artifact/WheHhVLvfvoRaA9h1gyaHd">福岡 IG 收藏清單</a>。</p>
+    <p>行程依家族 MASTER v10（2026-12-06）整理，D2、D3、D5、D6 再細排（2026-12-06 更新）；餐廳取自福岡 IG 收藏清單。</p>
     <p>往年氣溫：氣象廳平年值，經 <a href="https://weather.time-j.net/Stations/JP/Fukuoka">weather.time-j.net</a> 整理。交通時間標「估計」的是大概值。</p>
     <p>行程可能因天候、交通調整；車次與營業時間出發前請再確認。</p>
   </div>
@@ -578,8 +609,16 @@ const DAYS = [
       ['Mister Donut 博多站','5:00 就開，甜甜圈配咖啡','ミスタードーナツ 博多ステーション','甜點'],
       ['SUGI 藥局（筑紫口）','24 小時、可退稅；最後漏買的藥妝','スギ薬局 博多駅筑紫口','']]}
 ];
-const FC_AT = '12/6 傍晚抓取';
-const FC_URL = 'https://claude.ai/artifact/CuexF6ew3PSkwNqmmdUUnB';
+const FC_AT = '12/6 傍晚';
+/* 每天的白話建議：rain 雨具、wear 穿搭、tip 天氣提醒（D4 兩組共用） */
+const FC_ADV = {
+  D1:{rain:'帶一把折傘', wear:'晚上約 6～8 度，穿厚外套', tip:''},
+  D2:{rain:'可能下雨，帶傘', wear:'由布院清晨約 1 度，帶毛帽、手套、暖暖包', tip:'下午可能下雨，彩繪玻璃美術館和咖啡館都在室內'},
+  D3:{rain:'可能下雨，帶傘', wear:'清早由布院約 3～6 度，穿最厚的衣服、戴毛帽手套', tip:'晨霧機會不大（兩家都說多雲、可能下雨）；中午寺社的路會滑，下雨就坐計程車或縮短'},
+  D4:{rain:'帶一把折傘', wear:'早上約 6～8 度；穿和服的人裡面加發熱衣、貼暖暖包', tip:''},
+  D5:{rain:'可能下雨，帶傘', wear:'早晚約 4～7 度，戴帽子圍巾', tip:'tenki.jp 說下午可能轉雨；下雨時天開稻荷社的階梯很滑'},
+  D6:{rain:'應該不會下雨（目前只有一家的預報）', wear:'回台灣比較暖，外套可以收進手提', tip:''}
+};
 const FC = {
   D1:[['博多（晚上）',['晴時多雲',13,8,40],['多雲',11,6,40]]],
   D2:[['博多（早上）',['多雲時晴',13,7,40],['多雲偶雨',12,5,60]],['由布院',['晴後多雲',12,1,40],['多雲偶雨',11,1,60]]],
@@ -591,7 +630,7 @@ const FC = {
 };
 const LISTS = [
   {id:'pre', title:'出發前要辦（依急迫順序）', items:[
-    '12/8 前：二本之葦束書面確認阿嬤蛋奶素與昆布高湯、小孩堅果、12/16 17:00 接送地點、12/17 06:40 計程車與 07:45 回程、10:40 接駁（12/8 是免費取消期限）',
+    '二本之葦束書面確認阿嬤蛋奶素與昆布高湯、小孩堅果、12/16 17:00 接送地點、12/17 06:40 計程車與 07:45 回程、10:40 接駁（12/8 是免費取消期限）',
     '打給神樂 0977-75-9570：12/16 11:50 6 人、素食與昆布高湯、堅果',
     'D3 午餐：Siesta Organic Cafe／陽だまり食堂確認營業與素食（山椒郎週四公休）',
     '熊本四人和服＋水前寺店還衣、衣物轉送；新幹線來回指定席',
@@ -611,14 +650,47 @@ const LISTS = [
   {id:'gift', title:'伴手禮（同事推薦）', items:['如水庵 筑紫麻糬（博多站 Ming，9:00–21:00，常溫可放約 20 天）','西通り布丁（也在 Ming；要冷藏，在日本吃完）','明太子（ふくや／やまや／椒房庵）：最後一晚再買，冰在飯店冰箱，回程放托運']}
 ];
 
+/* 截止日：依序對應「出發前要辦」每一項（台灣日期） */
+const PRE_DUE = ['2026-12-08','2026-12-14','2026-12-14','2026-12-14','2026-12-14','2026-12-14','2026-12-14','2026-12-14','2026-12-14','2026-12-18','2026-12-12','2026-12-14','2026-12-14','2026-12-14','2026-12-14','2026-12-14'];
+
+const dateIn = (tz, off) => { try { return new Intl.DateTimeFormat('en-CA', {timeZone: tz}).format(new Date()); } catch (e) { return new Date(Date.now() + off * 36e5).toISOString().slice(0, 10); } };
+const jpDate = () => dateIn('Asia/Tokyo', 9);
+const twDate = () => dateIn('Asia/Taipei', 8);
+const TRIP = ['2026-12-15','2026-12-16','2026-12-17','2026-12-18','2026-12-19','2026-12-20'];
+const todayIdx = TRIP.indexOf(jpDate());
+const TRIP_START = new Date('2026-12-15T08:00:00+08:00').getTime();
+const IN_TRIP = Date.now() >= TRIP_START;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SHORT = ['抵達福岡、早點休息', '巴士去由布院', '晨霧、寺社、回博多', '熊本和服／博多午休', '太宰府一日遊', '回台北'];
 
 /* countdown */
 const target = new Date('2026-12-15T14:45:00+08:00').getTime();
+const BACK = new Date('2026-12-20T13:50:00+08:00').getTime();
 const pad = (n) => String(n).padStart(2, '0');
+const cdBox = document.querySelector('.count');
+let cdMode = '', cdTimer = null;
+const tripCard = () => {
+  const ti = TRIP.indexOf(jpDate());
+  const n = ti >= 0 ? ti + 1 : 1;
+  let next = '';
+  if (ti >= 0 && ti < DAYS.length - 1) {
+    const d = DAYS[ti + 1], a = FC_ADV[d.no] || {};
+    const txt = [a.rain, a.wear].filter(Boolean).join('；');
+    next = '<p class="cd-next"><b>明天 ' + esc(d.no) + '　' + esc(d.date) + '</b>' + esc(txt || '看明天的天氣和行程') + '</p><button type="button" class="big" id="cd-tmr">看明天的行程 ›</button>';
+  } else if (ti === DAYS.length - 1) next = '<p class="cd-next">今天回台灣，一路順風！</p>';
+  return '<p class="cd-msg">🎒 旅程進行中・第 ' + n + ' 天</p><p class="cd-sub">玩得開心，累了就休息。</p>' + next;
+};
 const tick = () => {
-  let ms = Math.max(0, target - Date.now());
+  const now = Date.now();
+  if (now >= target) {
+    const mode = now < BACK ? 'trip' + jpDate() : 'home';
+    if (mode === cdMode) return;
+    cdMode = mode;
+    if (now < BACK) cdBox.innerHTML = tripCard();
+    else { cdBox.innerHTML = '<p class="cd-msg">🏠 歡迎回家！</p><p class="cd-sub">福岡 × 由布院，下次見。</p>'; clearInterval(cdTimer); }
+    return;
+  }
+  let ms = Math.max(0, target - now);
   const d = Math.floor(ms / 864e5); ms -= d * 864e5;
   const h = Math.floor(ms / 36e5); ms -= h * 36e5;
   const m = Math.floor(ms / 6e4); ms -= m * 6e4;
@@ -626,16 +698,16 @@ const tick = () => {
   document.getElementById('cd-h').textContent = pad(h);
   document.getElementById('cd-m').textContent = pad(m);
   document.getElementById('cd-s').textContent = pad(Math.floor(ms / 1e3));
-  if (target <= Date.now()) document.getElementById('cd-label').textContent = '旅途中，玩得開心！';
 };
+cdBox.addEventListener('click', (e) => { if (e.target.id === 'cd-tmr') go(TRIP.indexOf(jpDate()) + 1, true); });
 tick();
-setInterval(tick, 1000);
+cdTimer = setInterval(tick, 1000);
 
 /* days */
 const fmt = (n) => n >= 60 ? Math.floor(n / 60) + ' 小時' + (n % 60 ? ' ' + (n % 60) + ' 分' : '') : n + ' 分';
 const durTxt = (it) => it.dt || (it.d ? '約 ' + fmt(it.d) : '');
 const picker = document.getElementById('picker'), dayEl = document.getElementById('day');
-picker.innerHTML = DAYS.map((d, i) => '<button type="button" class="pick" data-i="' + i + '" aria-pressed="false"><b>' + esc(d.no) + '</b>' + esc(d.date) + '<span>' + esc(SHORT[i]) + '</span></button>').join('');
+picker.innerHTML = DAYS.map((d, i) => '<button type="button" class="pick' + (i === todayIdx ? ' is-today' : '') + '" data-i="' + i + '" aria-pressed="false"><b>' + (i === todayIdx ? '⭐ 今天' : esc(d.no)) + '</b>' + esc(d.date) + '<span>' + esc(SHORT[i]) + '</span></button>').join('');
 const GROUND = [[[128,0,'#cfe4d6']], [[106,0,'#a9d1b6'],[132,12,'#9aa39e']], [[128,0,'#bfe0ea']], [[120,0,'#cfe4d6']], [[92,12,'#cfe4d6'],[104,0,'#bfe0ea']], [[146,0,'#cfe4d6']]];
 let cur = 0;
 const rowHTML = (it) => {
@@ -649,14 +721,17 @@ const rideSum = (items) => items.filter((it) => it.d && it.m !== '飛機' && it.
 const fcLine = (src, f) => f ? '<li><b>' + src + '</b>' + esc(f[0]) + '　' + f[2] + '°～' + f[1] + '°　降雨 ' + f[3] + '%</li>' : '<li><b>' + src + '</b>預報還沒到這天</li>';
 const fcBox = (key, area, lo, hi) => {
   const rows = FC[key] || [];
+  const a = FC_ADV[key] || FC_ADV[key.slice(0, 2)] || {};
   const maxRain = Math.max(0, ...rows.flatMap((r) => [r[1] ? r[1][3] : 0, r[2] ? r[2][3] : 0]));
-  const rain = maxRain >= 50 ? '可能下雨，帶傘' : (maxRain <= 20 ? '應該不會下雨' : '帶一把折傘');
-  return '<div class="box fc"><h4>天氣預報（' + FC_AT + '）</h4>' + (rows.length ? '<p class="fcrain">' + rain + '</p>' : '') +
-    rows.map((r) => '<p class="fcspot">' + esc(r[0]) + '</p><ul class="fcl">' + fcLine('tenki.jp', r[1]) + fcLine('Weathernews', r[2]) + '</ul>').join('') +
-    '<p class="fcnorm">往年 12 月平均（' + esc(area) + '）' + lo + '°～' + hi + '°。還有 9 天以上，預報每天會變。</p>' +
-    '<a class="fclink" href="' + FC_URL + '" target="_blank" rel="noopener noreferrer">看每天更新的預報 ↗</a></div>';
+  const rain = a.rain || (rows.length ? (maxRain >= 50 ? '可能下雨，帶傘' : (maxRain <= 20 ? '應該不會下雨' : '帶一把折傘')) : '');
+  const ti = DAYS.findIndex((d) => d.no === key.slice(0, 2));
+  const ahead = ti >= 0 ? Math.round((Date.parse(TRIP[ti]) - Date.parse(jpDate())) / 864e5) : 0;
+  const adv = (rain ? '<li>☂ ' + esc(rain) + '</li>' : '') + (a.wear ? '<li>🧥 ' + esc(a.wear) + '</li>' : '') + (a.tip ? '<li class="t">💡 ' + esc(a.tip) + '</li>' : '');
+  return '<div class="box fc"><h4>天氣和穿搭（' + esc(FC_AT) + ' 更新）</h4>' + (adv ? '<ul class="fcadv">' + adv + '</ul>' : '') +
+    (rows.length ? '<div class="fcgrid">' + rows.map((r) => '<div><p class="fcspot">' + esc(r[0]) + '</p><ul class="fcl">' + fcLine('tenki.jp', r[1]) + fcLine('Weathernews', r[2]) + '</ul></div>').join('') + '</div>' : '') +
+    '<p class="fcnorm">往年 12 月平均（' + esc(area) + '）' + lo + '°～' + hi + '°。' + (rows.length ? (ahead >= 7 ? '離這天還久，預報每天會變。' : '') : '預報還沒到這天。') + '</p></div>';
 };
-const boxes = (area, lo, hi, meal, mealTitle, tip, key) => fcBox(key, area, lo, hi) +
+const boxes = (meal, mealTitle, tip) =>
   '<div class="box"><h4>' + esc(mealTitle) + '</h4><p>' + esc(meal) + '</p></div>' +
   '<div class="box"><h4>提醒</h4><p>' + esc(tip) + '</p></div>';
 const TAGC = {'素食':'veg', '有素':'veg2', '要問':'ask', '甜點':'sweet'};
@@ -682,13 +757,13 @@ const splitBody = (d) => {
   const seg = (attr, val, cur, label, sub) => '<button type="button" class="seg" data-' + attr + '="' + val + '" aria-pressed="' + (val === cur) + '"><b>' + esc(label) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</button>';
   const cmp = '<table class="cmp"><thead><tr><th></th>' + B.plans.map((p) => '<th' + (p.key === P.key ? ' class="on"' : '') + '>' + esc(p.name.split('：')[0]) + '</th>').join('') + '</tr></thead><tbody>' +
     B.compare.map((r) => '<tr><th>' + esc(r[0]) + '</th>' + r.slice(1).map((c, k) => '<td' + (B.plans[k].key === P.key ? ' class="on"' : '') + '>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
-  const colA = '<section class="col colA"><h4 class="colh a">' + esc(A.name) + '・' + esc(A.where) + '</h4><span class="total">坐車走路共約 ' + fmt(rideSum(A.items)) + '</span>' +
-    '<ol class="sched">' + A.items.map(rowHTML).join('') + '</ol><div class="side">' + boxes(A.area, A.lo, A.hi, A.meal, 'A 組吃什麼', A.tip, 'D4A') + '</div></section>';
+  const colA = '<section class="col colA"><h4 class="colh a">' + esc(A.name) + '・' + esc(A.where) + '</h4><span class="total">坐車走路共約 ' + fmt(rideSum(A.items)) + '</span>' + fcBox('D4A', A.area, A.lo, A.hi) +
+    '<ol class="sched">' + A.items.map(rowHTML).join('') + '</ol><div class="side">' + boxes(A.meal, 'A 組吃什麼', A.tip) + '</div></section>';
   const colB = '<section class="col colB"><h4 class="colh b">' + esc(B.name) + '・' + esc(B.where) + '</h4>' +
     (B.plans.length > 1 ? '<p class="segq">B 組今天走哪個方案？當天看體力決定</p><div class="segs">' + B.plans.map((p) => seg('plan', p.key, P.key, p.name.split('：')[0], p.name.split('：')[1])).join('') + '</div>' + cmp : '<p class="segq">' + esc(P.name) + '</p>') +
-    '<span class="total">坐車走路共約 ' + fmt(rideSum(P.items)) + '</span>' +
-    '<ol class="sched">' + P.items.map(rowHTML).join('') + '</ol><div class="side">' + boxes(B.area, B.lo, B.hi, P.meal, '阿嬤可以吃', P.tip, 'D4B') + '</div></section>';
-  return '<div class="day-body split"><div class="day-head"><span class="day-no">' + esc(d.no) + '</span><span class="day-date">' + esc(d.date) + '</span><h3 class="day-title">' + esc(d.title) + '</h3></div>' +
+    '<span class="total">坐車走路共約 ' + fmt(rideSum(P.items)) + '</span>' + fcBox('D4B', B.area, B.lo, B.hi) +
+    '<ol class="sched">' + P.items.map(rowHTML).join('') + '</ol><div class="side">' + boxes(P.meal, '阿嬤可以吃', P.tip) + '</div></section>';
+  return '<div class="day-body split"><div class="day-head"><span class="day-no">' + esc(d.no) + '</span><span class="day-date">' + esc(d.date) + '</span>' + (cur === todayIdx ? '<span class="today">⭐ 今天</span>' : '') + '<h3 class="day-title">' + esc(d.title) + '</h3></div>' +
     '<div class="grpbar"><p class="segq">你是哪一組？點一下只看那一組</p><div class="segs">' + seg('grp', 'A', split.grp, 'A 組・熊本', '爸媽、小孩') + seg('grp', 'B', split.grp, 'B 組・博多', '阿嬤、姑姑') + '</div></div>' +
     '<div class="cols" data-grp="' + esc(split.grp) + '">' + colA + colB + '</div>' +
     '<div class="box eve"><h4>晚上</h4><p>' + esc(P.eve) + '</p></div>' + eatBox(d.eat) + '</div>';
@@ -701,9 +776,9 @@ const renderDay = () => {
   else {
     const total = rideSum(d.items);
     const totTxt = total ? '今天坐車走路共約 ' + fmt(total) + (d.items.some((it) => it.m === '飛機') ? '（不含飛機）' : (d.items.some((it) => it.m === '船') ? '（不含坐船）' : '')) : '';
-    body = '<div class="day-body"><div class="day-head"><span class="day-no">' + esc(d.no) + '</span><span class="day-date">' + esc(d.date) + '</span><h3 class="day-title">' + esc(d.title) + '</h3>' + (totTxt ? '<span class="total">' + esc(totTxt) + '</span>' : '') + '</div>' +
+    body = '<div class="day-body"><div class="day-head"><span class="day-no">' + esc(d.no) + '</span><span class="day-date">' + esc(d.date) + '</span>' + (cur === todayIdx ? '<span class="today">⭐ 今天</span>' : '') + '<h3 class="day-title">' + esc(d.title) + '</h3>' + (totTxt ? '<span class="total">' + esc(totTxt) + '</span>' : '') + '</div>' + fcBox(d.no, d.area, d.lo, d.hi) +
       '<ol class="sched">' + d.items.map(rowHTML).join('') + '</ol>' +
-      '<div class="side">' + boxes(d.area, d.lo, d.hi, d.meal, '阿嬤可以吃', d.tip, d.no) + '</div>' + eatBox(d.eat) + shopBox(d.shop) + '</div>';
+      '<div class="side">' + boxes(d.meal, '阿嬤可以吃', d.tip) + '</div>' + eatBox(d.eat) + shopBox(d.shop) + '</div>';
   }
   dayEl.innerHTML = '<div class="vig"><svg viewBox="-200 0 720 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + base + '<use href="#v-d' + (cur + 1) + '" x="0" y="0" width="320" height="160"/></svg></div>' + body +
     '<div class="daynav"><button type="button" class="big" id="prev"' + (cur === 0 ? ' disabled' : '') + '>‹ 前一天</button><button type="button" class="big" id="next"' + (cur === DAYS.length - 1 ? ' disabled' : '') + '>後一天 ›</button></div>';
@@ -722,9 +797,24 @@ dayEl.addEventListener('click', (e) => {
   const tgt = sb.dataset.plan ? dayEl.querySelector('.colB') : dayEl.querySelector('.cols');
   if (tgt && sb.dataset.grp) tgt.scrollIntoView({block: 'nearest'});
 });
-const start = new Date('2026-12-15T00:00:00+09:00');
-const idx = Math.floor((Date.now() - start) / 864e5);
-go(idx >= 0 && idx < DAYS.length ? idx : 0, false);
+go(todayIdx >= 0 ? todayIdx : 0, false);
+document.getElementById('fc-legend').textContent = '天氣是 tenki.jp 和 Weathernews 兩家的預報，' + FC_AT + ' 更新。出發前每天早上更新；出發後每天傍晚（日本時間 5 點多）更新，睡前可以看明天怎麼穿、要帶什麼。';
+/* 手機左右滑動換天 */
+(() => {
+  let sx = 0, sy = 0, on = false;
+  dayEl.addEventListener('touchstart', (e) => {
+    on = e.touches.length === 1 && !e.target.closest('table, input, textarea');
+    if (on) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+  }, {passive: true});
+  dayEl.addEventListener('touchend', (e) => {
+    if (!on) return;
+    on = false;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+    const n = cur + (dx < 0 ? 1 : -1);
+    if (n >= 0 && n < DAYS.length) go(n, true);
+  }, {passive: true});
+})();
 
 /* map */
 const COAST = [[130.96,33.95],[131.05,33.85],[131.0,33.73],[131.18,33.6],[131.4,33.57],[131.65,33.67],[131.75,33.55],[131.68,33.38],[131.5,33.28],[131.6,33.25],[131.85,33.25],[131.95,33.05],[131.88,32.9],[131.75,32.6],[131.65,32.42],[131.5,32.1],[131.45,31.9],[131.4,31.55],[131.35,31.35],[131.1,31.45],[130.95,31.2],[130.68,31.0],[130.75,31.35],[130.68,31.6],[130.55,31.55],[130.6,31.2],[130.25,31.25],[130.2,31.6],[130.17,31.95],[130.35,32.2],[130.55,32.5],[130.6,32.7],[130.55,32.88],[130.45,33.0],[130.4,33.15],[130.3,33.18],[130.15,33.1],[130.05,32.88],[130.35,32.8],[130.38,32.68],[130.2,32.6],[130.15,32.75],[129.87,32.73],[129.75,32.58],[129.65,32.95],[129.7,33.15],[129.55,33.3],[129.85,33.4],[130.0,33.48],[130.2,33.6],[130.33,33.6],[130.4,33.6],[130.45,33.62],[130.52,33.7],[130.55,33.83],[130.7,33.92],[130.85,33.9]];
@@ -983,29 +1073,87 @@ document.querySelectorAll('.copy').forEach((btn) => btn.addEventListener('click'
 
 /* checklist */
 const KEY = 'fukuoka-2026-checklist-v2';
-let saved = {};
+const CKEY = 'fukuoka-2026-custom';
+let saved = {}, custom = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+try { custom = JSON.parse(localStorage.getItem(CKEY) || '{}') || {}; } catch (e) { custom = {}; }
 const box = document.getElementById('lists-box');
-box.innerHTML = LISTS.map((l) => '<div class="card"><h3>' + esc(l.title) + '</h3>' + l.items.map((it, j) => {
-  const id = l.id + '-' + j;
-  return '<label class="check' + (saved[id] ? ' done' : '') + '" for="ck-' + id + '"><input type="checkbox" id="ck-' + id + '" data-id="' + id + '"' + (saved[id] ? ' checked' : '') + '><span>' + esc(it) + '</span></label>';
-}).join('') + '</div>').join('');
-const total = LISTS.reduce((n, l) => n + l.items.length, 0);
-const prog = () => { const n = Object.values(saved).filter(Boolean).length; document.getElementById('progress').textContent = '　已完成 ' + n + ' / ' + total; };
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} prog(); };
+const ADDPH = {pre:'自己加一項要辦的事', bag:'自己加一項要帶的東西', gift:'想買的東西、送給誰'};
+const dueTag = (due) => {
+  if (!due) return '';
+  const t = twDate(), md = Number(due.slice(5, 7)) + '/' + Number(due.slice(8, 10));
+  return '<span class="due' + (due <= t ? ' hot' : '') + '">' + (due === t ? '今天截止' : (due < t ? '已過截止日' : '截止 ' + md)) + '</span>';
+};
+const itemRow = (id, text, due, isCustom) => {
+  const lab = '<label class="check' + (saved[id] ? ' done' : '') + '" for="ck-' + id + '"><input type="checkbox" id="ck-' + id + '" data-id="' + id + '"' + (saved[id] ? ' checked' : '') + '><span>' + esc(text) + (saved[id] ? '' : dueTag(due)) + '</span></label>';
+  return isCustom ? '<div class="crow">' + lab + '<button type="button" class="del" data-del="' + id + '" aria-label="刪除：' + esc(text) + '">刪除</button></div>' : lab;
+};
+const allIds = () => LISTS.flatMap((l) => l.items.map((_, j) => l.id + '-' + j).concat((custom[l.id] || []).map((c) => c.id)));
+const prog = () => { const ids = allIds(); document.getElementById('progress').textContent = '　已完成 ' + ids.filter((id) => saved[id]).length + ' / ' + ids.length; };
+const renderLists = () => {
+  const order = IN_TRIP ? ['gift', 'bag', 'pre'] : ['pre', 'bag', 'gift'];
+  box.innerHTML = order.map((key) => LISTS.find((l) => l.id === key)).map((l) => '<div class="card" data-list="' + l.id + '"><h3>' + esc(l.title) + '</h3>' +
+    l.items.map((it, j) => itemRow(l.id + '-' + j, it, l.id === 'pre' ? PRE_DUE[j] : null, false)).join('') +
+    (custom[l.id] || []).map((c) => itemRow(c.id, c.t, null, true)).join('') +
+    '<form class="addrow" data-list="' + l.id + '"><label class="sr" for="add-' + l.id + '">' + ADDPH[l.id] + '</label><input id="add-' + l.id + '" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="' + ADDPH[l.id] + '"><button type="submit" class="big">加入</button></form></div>').join('');
+  prog();
+};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); localStorage.setItem(CKEY, JSON.stringify(custom)); } catch (e) {} prog(); };
 box.addEventListener('change', (e) => {
   const t = e.target;
   if (!t.dataset.id) return;
   saved[t.dataset.id] = t.checked;
-  t.closest('.check').classList.toggle('done', t.checked);
+  const lab = t.closest('.check');
+  lab.classList.toggle('done', t.checked);
+  const due = lab.querySelector('.due');
+  if (due && t.checked) due.hidden = true; else if (due) due.hidden = false;
   save();
 });
-document.getElementById('reset').addEventListener('click', () => {
-  saved = {};
-  box.querySelectorAll('input').forEach((i) => { i.checked = false; i.closest('.check').classList.remove('done'); });
-  save();
+box.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.target, key = f.dataset.list, inp = f.querySelector('input'), v = inp.value.trim();
+  if (!v) { inp.focus(); return; }
+  (custom[key] = custom[key] || []).push({id: 'c' + Date.now().toString(36), t: v});
+  save(); renderLists();
+  const ni = document.getElementById('add-' + key); if (ni) ni.focus();
 });
-prog();
+box.addEventListener('click', (e) => {
+  const b = e.target.closest('.del');
+  if (!b) return;
+  const id = b.dataset.del;
+  Object.keys(custom).forEach((k) => { custom[k] = (custom[k] || []).filter((c) => c.id !== id); });
+  delete saved[id];
+  save(); renderLists();
+});
+document.getElementById('reset').addEventListener('click', () => { saved = {}; save(); renderLists(); });
+renderLists();
+
+/* 出發後（台灣時間 12/15 08:00 從後壁出發）自動調整版面 */
+(() => {
+  if (!IN_TRIP) return;
+  try {
+    const order = ['days', 'cards', 'hotels', 'flights', 'map', 'lists', 'backup'];
+    const footer = document.querySelector('footer');
+    order.forEach((id, i) => { const sec = document.getElementById(id); if (sec) { footer.parentNode.insertBefore(sec, footer); sec.classList.toggle('alt', i % 2 === 0); } });
+    const nav = document.querySelector('.nav');
+    ['home'].concat(order).forEach((id) => { const a = nav.querySelector('a[href="#' + id + '"]'); if (a) nav.appendChild(a); });
+    const today = jpDate();
+    let tonight = null;
+    document.querySelectorAll('.hotel[data-nights]').forEach((h) => {
+      const ns = h.dataset.nights.split(','), isT = ns.indexOf(today) >= 0, det = h.querySelector('details');
+      if (det) det.open = isT;
+      if (isT) { tonight = h; h.querySelector('.when').insertAdjacentHTML('afterend', '<span class="tonight">今晚住這裡</span>'); }
+      else if (ns[ns.length - 1] < today) h.classList.add('past');
+    });
+    if (tonight) tonight.parentNode.insertBefore(tonight, tonight.parentNode.firstElementChild);
+    if (Date.now() >= new Date('2026-12-15T18:00:00+09:00').getTime()) {
+      const fo = document.getElementById('fl-out'), fb = document.getElementById('fl-back');
+      if (fo && fb) { fo.parentNode.insertBefore(fb, fo); fo.classList.add('past'); fo.querySelector('h3').insertAdjacentHTML('beforeend', '<span class="pastnote">已搭乘</span>'); }
+    }
+    const lh = document.querySelector('#lists h2'); if (lh) lh.textContent = '購物・準備清單';
+    const ln = nav.querySelector('a[href="#lists"]'); if (ln) ln.textContent = '購物清單';
+  } catch (e) {}
+})();
 }
 </script>
 </body>
