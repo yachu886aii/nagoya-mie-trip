@@ -202,7 +202,7 @@ footer p{margin:0 0 8px}
 .cmp tbody th{white-space:nowrap;color:var(--green);background:var(--paper)}
 .cmp .on{background:var(--gold-l);font-weight:700}
 .box.eve{border-color:var(--gold);background:var(--gold-l)}
-.fcadv{display:grid;gap:4px;margin:4px 0 10px!important;padding:0;list-style:none}.fcadv li{font-size:19px;font-weight:700;line-height:1.5}.fcadv li.t{font-size:17px;font-weight:400;color:var(--ink2)}.fcspot{font-weight:700;margin-top:6px!important}.fcl{list-style:none;margin:0;padding:0;font-size:17px}.fcl li{margin-bottom:4px}.fcl b{display:block;font-size:15px;color:var(--ink2);font-weight:700}.fcnorm{font-size:15px;color:var(--ink2);margin-top:8px!important}.fclink{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.fcadv{display:grid;gap:4px;margin:4px 0 10px!important;padding:0;list-style:none}.fcadv li{font-size:19px;font-weight:700;line-height:1.5}.fcadv li.t{font-size:17px;font-weight:400;color:var(--ink2)}.fcspot{font-weight:700;margin-top:6px!important}.fcl{list-style:none;margin:0;padding:0;font-size:17px}.fcl li{margin-bottom:4px}.fcl b{display:block;font-size:15px;color:var(--ink2);font-weight:700}.fcl .mm{display:block;font-size:15px;color:var(--ink2);margin-top:2px}.fcl .mm.wet{color:#1d5f8a;font-weight:700}.fcnorm{font-size:15px;color:var(--ink2);margin-top:8px!important}.fclink{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .jpcard h3{font-size:22px;margin-bottom:10px}.jp{font-size:20px;line-height:1.8;margin:0 0 10px;background:var(--bg);border-radius:12px;padding:12px 14px}.zh{font-size:16px;color:var(--ink2);margin:0 0 12px}
 #backup .card h3{font-size:22px;margin-bottom:8px}
 .box.fc{grid-column:1/-1;background:var(--paper);border-color:var(--green2)}
@@ -607,7 +607,7 @@ const DAYS = [
       ['Mister Donut 博多站','5:00 就開，甜甜圈配咖啡','ミスタードーナツ 博多ステーション','甜點'],
       ['SUGI 藥局（筑紫口）','24 小時、可退稅；最後漏買的藥妝','スギ薬局 博多駅筑紫口','']]}
 ];
-const FC_AT = '12/10 09:45';
+const FC_AT = '12/10 12:50';
 /* 每天的白話建議：rain 雨具、wear 穿搭、tip 天氣提醒（D4 兩組共用） */
 const FC_ADV = {
   D1:{rain:'帶一把折傘', wear:'晚上約 6～9 度，穿厚外套', tip:''},
@@ -617,14 +617,15 @@ const FC_ADV = {
   D5:{rain:'可能下雨，帶傘', wear:'早晚約 9～10 度，戴帽子圍巾', tip:'兩家都說會下雨，要帶傘；天開稻荷社的階梯很滑，遊園地可能縮短，觀世音寺寶藏在室內'},
   D6:{rain:'可能下雨，帶傘', wear:'早上福岡約 6～10 度；回台灣比較暖，外套可以收進手提', tip:'早上可能下雨，退房去機場行李多，早點出門'}
 };
+/* FC：tenki.jp 為 [天氣, 最高, 最低, 降雨%, 全天雨量 mm, [半夜 0–6, 上午 6–12, 下午 12–18, 晚上 18–24 的雨量 mm]]；Weathernews 為 [天氣, 最高, 最低, 降雨%]。雨量缺值寫 null */
 const FC = {
-  D1:[['博多（晚上）',['多雲後晴', 12, 9, 40],['多雲', 10, 6, 40]]],
-  D2:[['博多（早上）',['多雲後雨', 14, 7, 70],['多雲偶雨', 13, 4, 60]],['由布院',['晴後雨', 14, 5, 70],['多雲', 13, 2, 40]]],
-  D3:[['由布院',['多雲時有雨', 18, 9, 80],['多雲偶雨', 18, 8, 60]],['博多（晚上）',['雨後多雲', 16, 11, 90],['多雲時有雨', 15, 11, 60]]],
-  D4A:[['熊本',['多雲', 18, 10, 40],['多雲偶雨', 16, 9, 60]]],
-  D4B:[['博多',['多雲短暫雨', 15, 13, 60],['多雲偶雨', 16, 9, 60]]],
-  D5:[['太宰府',['雨時多雲', 13, 10, 80],['多雲偶雨', 14, 9, 60]]],
-  D6:[['博多',['雨後多雲', 13, 10, 90],['多雲時有雨', 10, 6, 70]]]
+  D1:[['博多（晚上）',['多雲後晴', 12, 9, 40, 0, [0,0,0,0]],['多雲', 10, 6, 40]]],
+  D2:[['博多（早上）',['多雲後雨', 14, 7, 70, 2, [0,0,0,2]],['多雲偶雨', 13, 4, 60]],['由布院',['晴後雨', 14, 5, 70, 1, [0,0,0,1]],['多雲', 13, 2, 40]]],
+  D3:[['由布院',['多雲時有雨', 18, 9, 80, 7, [2,5,0,0]],['多雲偶雨', 18, 8, 60]],['博多（晚上）',['雨後多雲', 16, 11, 90, 16, [13,3,0,0]],['多雲時有雨', 15, 11, 60]]],
+  D4A:[['熊本',['多雲', 18, 10, 40, 0, [0,0,0,0]],['多雲偶雨', 16, 9, 60]]],
+  D4B:[['博多',['多雲短暫雨', 15, 13, 60, 5, [0,3,2,0]],['多雲偶雨', 16, 9, 60]]],
+  D5:[['太宰府',['雨時多雲', 13, 10, 80, 19, [1,4,8,6]],['多雲偶雨', 14, 9, 60]]],
+  D6:[['博多',['雨後多雲', 13, 10, 90, 26, [11,11,4,0]],['多雲時有雨', 10, 6, 70]]]
 };
 const LISTS = [
   {id:'pre', title:'出發前要辦（依急迫順序）', items:[
@@ -726,7 +727,15 @@ const noteHTML = (n) => {
   }).join('') + '</ul>';
 };
 const rideSum = (items) => items.filter((it) => it.d && it.m !== '飛機' && it.m !== '船').reduce((a, it) => a + it.d, 0);
-const fcLine = (src, f) => f ? '<li><b>' + src + '</b>' + esc(f[0]) + '　' + f[2] + '°～' + f[1] + '°　降雨 ' + f[3] + '%</li>' : '<li><b>' + src + '</b>預報還沒到這天</li>';
+const SLOT = ['半夜', '上午', '下午', '晚上'];
+const mmLine = (f) => {
+  if (!f || f[4] == null) return '';
+  const sl = Array.isArray(f[5]) && f[5].length === 4 ? f[5] : null;
+  const wet = f[4] > 0;
+  const parts = sl && wet ? '（' + sl.map((v, i) => SLOT[i] + ' ' + (v == null ? '–' : v)).join('・') + '）' : '';
+  return '<span class="mm' + (wet ? ' wet' : '') + '">☔ 雨量 ' + f[4] + ' mm' + parts + '</span>';
+};
+const fcLine = (src, f) => f ? '<li><b>' + src + '</b>' + esc(f[0]) + '　' + f[2] + '°～' + f[1] + '°　降雨 ' + f[3] + '%' + mmLine(f) + '</li>' : '<li><b>' + src + '</b>預報還沒到這天</li>';
 const fcBox = (key, area, lo, hi) => {
   const rows = FC[key] || [];
   const a = FC_ADV[key] || FC_ADV[key.slice(0, 2)] || {};
@@ -806,7 +815,7 @@ dayEl.addEventListener('click', (e) => {
   if (tgt && sb.dataset.grp) tgt.scrollIntoView({block: 'nearest'});
 });
 go(todayIdx >= 0 ? todayIdx : 0, false);
-document.getElementById('fc-legend').textContent = '天氣是 tenki.jp 和 Weathernews 兩家的預報，' + FC_AT + ' 更新。出發前每天早上更新；出發後每天傍晚（日本時間 5 點多）更新，睡前可以看明天怎麼穿、要帶什麼。';
+document.getElementById('fc-legend').textContent = '天氣是 tenki.jp 和 Weathernews 兩家的預報，' + FC_AT + ' 更新。出發前每天早上更新；出發後每天傍晚（日本時間 5 點多）更新，睡前可以看明天怎麼穿、要帶什麼。雨量是 tenki.jp 的預報，括號裡是每 6 小時下的毫米數：6 以下是小雨，6～18 是一般的雨，18 以上雨不小。';
 /* 手機左右滑動換天 */
 (() => {
   let sx = 0, sy = 0, on = false;
